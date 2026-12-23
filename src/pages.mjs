@@ -1,12 +1,12 @@
 import fs from 'node:fs';
-import { LOGO, FINI, COUPE, BOITE } from './lettres.mjs';
+import { LOGO, FINI, LIGNE, COUPE, BOITE } from './lettres.mjs';
 import { MAIL, INSTA, REMISE, PROMOS, CLIENTS, DEMO, ADRESSE } from './config.mjs';
 const IMG = JSON.parse(fs.readFileSync('src/images.json'));
 const TRACES = JSON.parse(fs.readFileSync('outils/logo-traces.json')).map(p => p.d); // sert au nom « iamfastoner »
 
 /* ---- logo : chaque lettre a sa forme finie ; .coupe est sa part du logo entier, montrée seulement pendant l'ouverture ---- */
 let num = 0;
-const lettre = (k, vt) => { const [x, w] = BOITE[k], id = 'c' + ++num; return `<svg class="l l-${k}" viewBox="${x} 378 ${w} 248" data-x="${x}" data-w="${w}"${vt ? ` style="view-transition-name:lettre-${k}"` : ''} aria-hidden="true"><path class="fini" d="${FINI[k]}"/>${vt === 2 ? `<clipPath id="${id}"><path d="${COUPE[k]}"/></clipPath><path class="coupe" clip-path="url(#${id})" d="${LOGO.join('')}"/>` : ''}</svg>`; };
+const lettre = (k, vt) => { const [x, w] = BOITE[k], id = 'c' + ++num; return `<svg class="l l-${k}" viewBox="${x} 378 ${w} 248" data-x="${x}" data-w="${w}"${vt ? ` style="view-transition-name:lettre-${k}"` : ''} aria-hidden="true"><path class="fini" d="${FINI[k]}"/>${vt === 2 ? `<clipPath id="${id}"><path d="${COUPE[k]}"/></clipPath><path class="coupe" clip-path="url(#${id})" d="${LOGO.join('')}"/>` : ''}${vt ? `<clipPath id="${id}l"><path d="${FINI[k]}"/></clipPath><g clip-path="url(#${id}l)"><path class="ligne" pathLength="1" d="${LIGNE[k]}"/></g>` : ''}</svg>`; };
 const nom = c => `<svg class="${c}" viewBox="315 637 704 26" aria-hidden="true"><path fill-rule="evenodd" d="${TRACES.slice(4).join('')}"/></svg>`;
 const img = (n, alt, sizes, o = {}) => { const i = IMG[n]; if (!i) throw new Error('image absente : ' + n);
   return `<img src="img/${n}-${i.l[Math.min(1, i.l.length - 1)]}.webp" srcset="${i.l.map(l => `img/${n}-${l}.webp ${l}w`).join(', ')}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt="${alt}"${o.vite ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}${o.pos ? ` style="object-position:${o.pos}"` : ''}>`; };

@@ -6,7 +6,8 @@
   /* ---- films : un film ne se charge et ne joue que s'il est à l'écran ---- */
   let arret = !vif || !!navigator.connection?.saveData;
   const visibles = new Set();
-  const jouer = v => { if (arret) return; if (!v.src) { v.muted = true; v.src = v.dataset.src; } v.play().then(() => v.classList.add('vu')).catch(() => {}); };
+  const petit = Math.max(innerWidth, innerHeight) < 1000 || navigator.connection?.saveData; /* téléphone : fichiers 720p */
+  const jouer = v => { if (arret) return; if (!v.src) { v.muted = true; v.src = petit && !/mariages|tek007/.test(v.dataset.src) ? v.dataset.src.replace('.mp4', '-m.mp4') : v.dataset.src; } v.play().then(() => v.classList.add('vu')).catch(() => {}); };
   const films = tous('.mv').filter(v => !v.closest('.pan'));
   const oeil = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { visibles.add(e.target); jouer(e.target); } else { visibles.delete(e.target); e.target.pause(); } }), { threshold: .3 });
   films.forEach(v => oeil.observe(v));
