@@ -4,6 +4,6 @@ fs.rmSync('docs', { recursive: true, force: true }); fs.mkdirSync('docs');
 for (const [n, t] of Object.entries(pages)) fs.writeFileSync('docs/' + n, t);
 const utiles = new Set(Object.values(pages).join('').match(/img\/[\w-]+\.webp/g));
 fs.mkdirSync('docs/img'); for (const f of utiles) fs.copyFileSync('src/' + f, 'docs/' + f);
-fs.cpSync('src/fonts', 'docs/fonts', { recursive: true });
-for (const f of ['style.css', 'site.js', 'og.jpg']) fs.copyFileSync('src/' + f, 'docs/' + f);
+fs.cpSync('src/film', 'docs/film', { recursive: true }); fs.cpSync('src/fonts', 'docs/fonts', { recursive: true });
+for (const f of ['style.css', 'site.js', 'mouvement.js', 'og.jpg']) fs.copyFileSync('src/' + f, 'docs/' + f);
 fs.writeFileSync('docs/.nojekyll', ''); console.log(utiles.size + ' images');

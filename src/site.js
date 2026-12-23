@@ -23,16 +23,11 @@
       anims.push(n.animate([{ transform: g }, { transform: g, offset: a, easing: ease }, { transform: 'none' }], { duration: T }));
       anims.push(split.querySelector('.vers').animate([{ opacity: 0 }, { opacity: 0, offset: .8 }, { opacity: 1 }], { duration: T }));
       anims.push(split.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)', offset: .24, easing: 'linear' }, { clipPath: 'inset(0 0 0 0)' }], { duration: T, easing: 'cubic-bezier(.6,0,.2,1)' }));
-      const finir = () => { if (fini) return; fini = true; anims.forEach(x => x.finish()); split.querySelectorAll('.pan').forEach(p => p.style.overflow = ''); };
+      const finir = () => { if (fini) return; fini = true; split.dataset.ouvert = 1; anims.forEach(x => x.finish()); split.querySelectorAll('.pan').forEach(p => p.style.overflow = ''); };
       anims[0].onfinish = finir;
       ['wheel', 'touchmove', 'keydown'].forEach(e => addEventListener(e, finir, { once: true, passive: true }));
     }
-    /* au doigt, pas de survol : chaque univers prend la couleur à son tour */
-    if (!calme && matchMedia('(hover: none)').matches) {
-      const ps = [...split.querySelectorAll('.pan')]; let i = -1, vu = true;
-      new IntersectionObserver(e => { vu = e[0].isIntersecting; }).observe(split);
-      setInterval(() => { if (!fini || !vu || document.hidden) return; ps[i]?.classList.remove('on'); i = (i + 1) % 3; ps[i].classList.add('on'); }, 2600);
-    }
+    if (fini) split.dataset.ouvert = 1;
   }
 
   /* ---- presse-papiers ---- */
