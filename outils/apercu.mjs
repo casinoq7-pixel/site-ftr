@@ -1,0 +1,4 @@
+/* node outils/apercu.mjs : ouvre docs/ sur http://localhost:5210 */
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const R = path.join(import.meta.dirname, '../docs'), T = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', webp: 'image/webp', jpg: 'image/jpeg', svg: 'image/svg+xml', woff2: 'font/woff2' };
+http.createServer((q, s) => { if (q.url === '/__sonde') { s.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' }); return s.end(fs.readFileSync(process.env.HOME + '/.claude/skills/creation-site/scripts/sonde-page.js')); } const p = path.join(R, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html')); if (!p.startsWith(R) || !fs.existsSync(p)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': T[p.split('.').pop()] || 'application/octet-stream', 'cache-control': 'no-store' }); fs.createReadStream(p).pipe(s); }).listen(5210);
