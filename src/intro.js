@@ -2,11 +2,11 @@
 (() => {
   const split = document.querySelector('.split'); if (!split) return;
   const pret = () => { split.dataset.pret = 1; }, vif = document.documentElement.classList.contains('vif');
-  const interne = document.referrer.startsWith(location.origin) && /(mariages|entreprises|clips|projets)\.html/.test(document.referrer);
+  const interne = document.referrer.startsWith(location.origin) && /(mariages|entreprises|clips|projets|devis)\.html/.test(document.referrer);
   if (!vif || interne || location.hash.length > 1 || !split.animate) { pret(); split.dataset.ouvert = 1; return; }
 
   const S = split.getBoundingClientRect(), W = Math.min(S.width * .8, 760), u = W / 696, x0 = (S.width - W) / 2, y0 = (S.height - 248 * u) / 2 - 10;
-  const logo = split.querySelector('.coupe').getAttribute('d'), traits = document.querySelectorAll('.trou-source path');
+  const logo = split.querySelector('.coupe').getAttribute('d');
   const o = document.createElement('div'); o.className = 'intro';
   const vues = [...document.querySelectorAll('.pan img')].map(i => i.currentSrc || i.src).concat(['ifma-040-900', 'dashit-016-900', 'tek7-032-900'].map(n => `img/${n}.webp`));
   o.innerHTML = `<div class="eclats">${vues.map(v => `<img src="${v}" alt="">`).join('')}</div><svg viewBox="${312 - x0 / u} ${378 - y0 / u} ${S.width / u} ${S.height / u}" preserveAspectRatio="none"><path class="noir" fill-rule="evenodd" d="M-9000-9000H11000V11000H-9000Z${logo}"/>${[...logo.matchAll(/M[^Z]+Z/g)].map(m => `<path class="trait" pathLength="1" d="${m[0]}"/>`).join('')}</svg>`;
@@ -30,8 +30,7 @@
     joue(ph.querySelector('img'), [{ scale: 1.5 }, { scale: 1 }], d + 120, D + 500, 'cubic-bezier(.2,.7,.1,1)');
     p.querySelectorAll('.mots span').forEach((m, k) => joue(m, [{ translate: '0 115%' }, { translate: '0 0' }], d + 760 + k * 90, 700, 'cubic-bezier(.2,.8,.2,1)'));
   });
-  joue(split.querySelector('.signature'), [{ opacity: 0, translate: '-30px 0' }, { opacity: 1, translate: '0 0' }], T1 + 900, 600, 'cubic-bezier(.2,.8,.2,1)');
-  const der = joue(split.querySelector('.vers'), [{ opacity: 0, translate: '30px 0' }, { opacity: 1, translate: '0 0' }], T1 + 900, 700, 'cubic-bezier(.2,.8,.2,1)');
+  const der = joue(document.querySelector('.socle'), [{ opacity: 0, translate: '0 100%' }, { opacity: 1, translate: '0 0' }], T1 + 1000, 600, 'cubic-bezier(.2,.8,.2,1)');
   let fini = false; window.introFTR = A;
   const finir = () => { if (fini) return; fini = true; o.remove(); A.forEach(a => a.finish()); split.querySelectorAll('.pan').forEach(p => { p.style.overflow = ''; }); split.dataset.ouvert = 1; };
   der.onfinish = finir; ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, finir, { once: true, passive: true }));

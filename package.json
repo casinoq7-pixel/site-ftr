@@ -15,7 +15,6 @@
     "sharp": "^0.35.6"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
-    "@fontsource/oranienbaum": "^5.3.1"
+    "@fontsource-variable/archivo": "^5.3.1"
   }
 }
