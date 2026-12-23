@@ -1,35 +1,5 @@
 (() => {
-  const $ = i => document.getElementById(i), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* ---- le logo arrive entier, puis s'ouvre en trois ---- */
-  const split = document.querySelector('.split');
-  if (split && split.animate) {
-    const interne = document.referrer && document.referrer.startsWith(location.origin) && /(mariages|entreprises|clips)\.html/.test(document.referrer);
-    let fini = calme || interne || location.hash.length > 1, anims = [];
-    if (!fini) {
-      const S = split.getBoundingClientRect(), W = Math.min(S.width * .76, 660), u = W / 696, x0 = (S.width - W) / 2, y0 = (S.height - 248 * u) / 2 - 10;
-      const T = 2300, a = .43, ease = 'cubic-bezier(.75,0,.15,1)'; // le logo tient jusqu'à 43 % du temps, puis s'ouvre
-      split.querySelectorAll('.pan').forEach(p => {
-        const l = p.querySelector('.l'), r = l.getBoundingClientRect(), x = +l.dataset.x, w = +l.dataset.w, e = w * u / r.width;
-        const f = `translate(${x0 + (x - 312) * u - (r.left - S.left)}px,${y0 - (r.top - S.top)}px) scale(${e})`;
-        p.style.overflow = 'visible';
-        anims.push(l.animate([{ transform: f }, { transform: f, offset: a, easing: ease }, { transform: 'none' }], { duration: T }));
-        l.style.zIndex = 3;
-        anims.push(p.querySelector('.photo').animate([{ opacity: 0 }, { opacity: 0, offset: a, easing: ease }, { opacity: 1 }], { duration: T }));
-        anims.push(p.querySelector('.mots').animate([{ opacity: 0 }, { opacity: 0, offset: .8 }, { opacity: 1 }], { duration: T }));
-      });
-      const s = split.querySelector('.signature'), n = s.firstElementChild, r = n.getBoundingClientRect(), k = 704 * u / r.width;
-      const g = `translate(${x0 + 3 * u - (r.left - S.left)}px,${y0 + 259 * u - (r.top - S.top)}px) scale(${k})`;
-      n.style.transformOrigin = '0 0'; s.style.zIndex = 4;
-      anims.push(n.animate([{ transform: g }, { transform: g, offset: a, easing: ease }, { transform: 'none' }], { duration: T }));
-      anims.push(split.querySelector('.vers').animate([{ opacity: 0 }, { opacity: 0, offset: .8 }, { opacity: 1 }], { duration: T }));
-      anims.push(split.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)', offset: .24, easing: 'linear' }, { clipPath: 'inset(0 0 0 0)' }], { duration: T, easing: 'cubic-bezier(.6,0,.2,1)' }));
-      const finir = () => { if (fini) return; fini = true; split.dataset.ouvert = 1; anims.forEach(x => x.finish()); split.querySelectorAll('.pan').forEach(p => p.style.overflow = ''); };
-      anims[0].onfinish = finir;
-      ['wheel', 'touchmove', 'keydown'].forEach(e => addEventListener(e, finir, { once: true, passive: true }));
-    }
-    if (fini) split.dataset.ouvert = 1;
-  }
-
+  const $ = i => document.getElementById(i);
   /* ---- presse-papiers ---- */
   const copier = async (t, b, ok) => { const avant = b.dataset.t ||= b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = ok; } catch { b.textContent = 'Copie bloquée, sélectionnez le texte'; } setTimeout(() => { b.textContent = avant; }, 2500); };
 
@@ -64,7 +34,7 @@
     e.preventDefault();
     const n = $('qui').value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 28).replace(/-$/, ''), ici = $('mon-code');
     if (n.length < 2) { ici.textContent = 'Écrivez votre prénom et votre nom.'; $('partager').hidden = true; $('qui').focus(); return; }
-    code = 'AMI-' + n; ici.textContent = 'Votre code :'; const b = document.createElement('b'); b.textContent = code; ici.append(b); $('partager').hidden = false;
+    code = 'AMI-' + n; ici.textContent = 'Votre code :'; const b = document.createElement('b'); b.textContent = code; ici.append(b); $('carte-code').textContent = code; dispatchEvent(new CustomEvent('code-cree')); $('partager').hidden = false;
   });
   $('partager').addEventListener('click', async e => {
     const b = e.currentTarget, url = `${location.origin}${location.pathname}?code=${code}#contact`, text = `−${remise} % sur ton premier film ou shooting avec FTR, avec mon code ${code}`;

@@ -1,16 +1,13 @@
 import fs from 'node:fs';
+import { LOGO, FINI, COUPE, BOITE } from './lettres.mjs';
 import { MAIL, INSTA, REMISE, PROMOS, CLIENTS, DEMO, ADRESSE } from './config.mjs';
 const IMG = JSON.parse(fs.readFileSync('src/images.json'));
-const L = JSON.parse(fs.readFileSync('outils/logo-traces.json')).map(p => p.d);
+const TRACES = JSON.parse(fs.readFileSync('outils/logo-traces.json')).map(p => p.d); // sert au nom « iamfastoner »
 
-/* ---- logo : trois lettres découpées dans le tracé d'origine ---- */
-const BOITE = { f: [312, 236], t: [548, 179], r: [699, 309] };
-const MORCEAUX = { f: L[1], t: L[2], r: L[3] };
-/* la barre du haut est commune aux trois lettres : chacune en garde sa part */
-const COUPE = { f: 'M300 370H549.5V640H300Z', t: 'M548 370H728.5V450H548Z', r: 'M727 370H1020V640H690V450H727Z' };
+/* ---- logo : chaque lettre a sa forme finie ; .coupe est sa part du logo entier, montrée seulement pendant l'ouverture ---- */
 let num = 0;
-const lettre = (k, vt) => { const [x, w] = BOITE[k], id = 'c' + ++num; return `<svg class="l l-${k}" viewBox="${x} 378 ${w} 248" data-x="${x}" data-w="${w}"${vt ? ` style="view-transition-name:lettre-${k}"` : ''} aria-hidden="true"><clipPath id="${id}"><path d="${COUPE[k]}"/></clipPath><path clip-path="url(#${id})" d="${L[0]}"/><path d="${MORCEAUX[k]}"/></svg>`; };
-const nom = c => `<svg class="${c}" viewBox="315 637 704 26" aria-hidden="true"><path fill-rule="evenodd" d="${L.slice(4).join('')}"/></svg>`;
+const lettre = (k, vt) => { const [x, w] = BOITE[k], id = 'c' + ++num; return `<svg class="l l-${k}" viewBox="${x} 378 ${w} 248" data-x="${x}" data-w="${w}"${vt ? ` style="view-transition-name:lettre-${k}"` : ''} aria-hidden="true"><path class="fini" d="${FINI[k]}"/>${vt === 2 ? `<clipPath id="${id}"><path d="${COUPE[k]}"/></clipPath><path class="coupe" clip-path="url(#${id})" d="${LOGO.join('')}"/>` : ''}</svg>`; };
+const nom = c => `<svg class="${c}" viewBox="315 637 704 26" aria-hidden="true"><path fill-rule="evenodd" d="${TRACES.slice(4).join('')}"/></svg>`;
 const img = (n, alt, sizes, o = {}) => { const i = IMG[n]; if (!i) throw new Error('image absente : ' + n);
   return `<img src="img/${n}-${i.l[Math.min(1, i.l.length - 1)]}.webp" srcset="${i.l.map(l => `img/${n}-${l}.webp ${l}w`).join(', ')}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt="${alt}"${o.vite ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}${o.pos ? ` style="object-position:${o.pos}"` : ''}>`; };
 /* extrait muet posé sur la photo : il ne se charge et ne joue que lorsqu'il est à l'écran */
@@ -36,6 +33,8 @@ const tete = (titre, desc) => `<!DOCTYPE html>
 <meta property="og:title" content="${titre}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${ADRESSE}og.jpg">
 <link rel="icon" href="favicon.svg"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("vif")</script><script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script></head>`;
 
+const confiance = `<section class="confiance"><h2>Ils nous ont fait confiance</h2><ul>${CLIENTS.map(([n, f, w, h]) => `<li><span><img src="logos/${f}" alt="${n}" width="${w}" height="${h}" loading="lazy"></span></li>`).join('')}</ul></section>`;
+
 const contact = u => `<section class="contact" id="contact">
   <div class="c-mots"><h2>Racontez-nous votre projet.</h2>
     <p>Une date, un lieu, une idée : ça suffit pour commencer.</p>
@@ -52,7 +51,7 @@ const contact = u => `<section class="contact" id="contact">
   </form></section>`;
 
 const pied = u => `<footer>${u ? `<nav class="autres" aria-label="Les autres univers">${K.filter(k => k !== u).map(k => `<a href="${UNIVERS[k].page}">${lettre(k)}<span>${UNIVERS[k].nom}</span></a>`).join('')}</nav>` : ''}
-  <div class="bas">${nom('nom')}<p>Films et photos. Meaux, France.</p><p><a href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener">Instagram</a><a href="mailto:${MAIL}">E-mail</a><a href="projets.html">Tous les projets</a><a href="index.html#remise">Codes et parrainage</a></p></div></footer><script src="site.js" defer></script><script src="mouvement.js" defer></script></body></html>`;
+  <div class="final" aria-hidden="true"><svg viewBox="308 374 702 255">${LOGO.map(d => `<path pathLength="1" d="${d}"/>`).join('')}</svg></div><div class="bas">${nom('nom')}<p>Films et photos. Meaux, France.</p><p><a href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener">Instagram</a><a href="mailto:${MAIL}">E-mail</a><a href="projets.html">Tous les projets</a><a href="index.html#remise">Codes et parrainage</a></p></div></footer>${u === 0 ? '<script src="intro.js" defer></script>' : ''}<script src="site.js" defer></script><script src="lenis.min.js" defer></script><script src="mouvement.js" defer></script><script src="effets.js" defer></script></body></html>`;
 
 const barre = u => `<header class="barre"><nav aria-label="Univers"><a class="maison" href="index.html" aria-label="Accueil FTR">${nom('nom')}</a><div class="ftr">${K.map(k => `<a href="${UNIVERS[k].page}" aria-label="${UNIVERS[k].nom}"${k === u ? ' aria-current="page"' : ''}>${lettre(k)}</a>`).join('')}</div><span class="liens"><a class="ecrire large" href="projets.html"${u ? '' : ' aria-current="page"'}>Projets</a><a class="ecrire" href="#contact">Contact</a></span></nav></header>`;
 const offres = u => `<section class="offres"><h2>Les offres</h2><ul>${UNIVERS[u].offres.map(([t, p]) => `<li><h3>${t}</h3><p>${p}</p></li>`).join('')}</ul><p class="note">Le tarif dépend de la durée, du lieu et de l’équipe. Avec un code, c’est −${REMISE} %. <a href="index.html#remise">Codes et parrainage</a></p></section>`;
@@ -72,6 +71,7 @@ const PROJETS = [
   { id: 'portraits', u: 'r', t: 'Portraits', p: 'À Paris et au bord de l’eau.', i: 'graoully-03', a: 'Portrait avec foulard bleu et lunettes' },
 ];
 const carte = p => `<a class="carte" data-u="${p.u}" href="${UNIVERS[p.u].page}#${p.id}"><span class="vue">${img(p.i, p.a, '100vw')}${p.f ? film(p.f) : ''}</span><span class="titre">${lettre(p.u)}<b>${p.t}</b><i>${p.p}</i></span></a>`;
+const PELLICULE = [['mariage-034', 'tek7-064', 'dymak-01', 'ifma-072', 'mariage-074', 'dashit-072', 'mwc-012'], ['tek-084', 'mariage-082', 'f2f-06', 'tek7-088', 'mariage-020', 'dashit-048', 'ifma-076']];
 const ETAPES = [['Vous écrivez', 'Une date, un lieu, une idée. Le formulaire prépare l’e-mail.'], ['On en parle', 'On précise l’envie, le format et le budget, puis vous recevez un devis.'], ['On tourne', 'Une équipe adaptée au projet, du mariage intime au grand plateau.'], ['On monte', 'Montage, son et couleur. Vous recevez votre film, prêt à partager.']];
 const QUESTIONS = [
   ['Combien ça coûte ?', `Le tarif dépend de la durée, du lieu et de l’équipe. Décrivez votre projet, on vous répond avec un devis. Avec un code, c’est −${REMISE} % sur votre premier projet.`],
@@ -84,25 +84,28 @@ const QUESTIONS = [
 const accueil = tete('FTR, Iamfastoner', 'Films de mariage, films d’entreprise et clips musicaux. Choisissez une lettre.') + `<body class="accueil">
 <h1 class="cache">FTR, Iamfastoner : mariages, entreprises, clips et création</h1>
 <section class="split" id="haut" aria-label="Choisissez un univers">
-  ${K.map(k => { const u = UNIVERS[k]; return `<a class="pan p-${k}" href="${u.page}"><span class="photo" style="view-transition-name:photo-${k}">${img(u.photo, '', '(min-width:760px) 50vw, 100vw', { vite: 1, pos: u.pos })}${film(u.film)}</span>${lettre(k, 1)}<span class="mots"><b>${u.nom}</b><i>${u.phrase}</i></span></a>`; }).join('')}
+  ${K.map(k => { const u = UNIVERS[k]; return `<a class="pan p-${k}" href="${u.page}"><span class="photo" style="view-transition-name:photo-${k}">${img(u.photo, '', '(min-width:760px) 50vw, 100vw', { vite: 1, pos: u.pos })}${film(u.film)}</span>${lettre(k, 2)}<span class="mots"><b><span>${u.nom}</span></b><i><span>${u.phrase}</span></i></span></a>`; }).join('')}
   <div class="signature">${nom('nom')}</div><div class="vers">${pause}<a href="#contact">Contact</a></div>
 </section>
 <section class="fenetre" aria-label="FTR, c’est Iamfastoner"><div class="colle"><div class="fond">${img('tek7-032', '', '100vw')}${film('tout')}</div>
-  <svg class="trou" viewBox="250 330 820 350" aria-hidden="true"><path fill-rule="evenodd" d="M-9000-9000H11000V11000H-9000Z${L.slice(0, 4).join("")}"/></svg>
+  <svg class="trou" viewBox="250 330 820 350" aria-hidden="true"><path fill-rule="evenodd" d="M-9000-9000H11000V11000H-9000Z${LOGO.join("")}"/></svg>
   <p class="dit">${'FTR, c’est Iamfastoner. On filme des mariages, des entreprises et des artistes, à Meaux, à Paris et là où le projet nous emmène.'.split(' ').map(m => `<span>${m}</span>`).join(' ')}</p></div></section>
-<section class="confiance"><h2>Ils nous ont fait confiance</h2><ul>${CLIENTS.map(c => `<li>${c}</li>`).join('')}</ul></section>
+${confiance}
 <section class="index"><h2>Ce qu’on propose</h2>${K.map(k => { const u = UNIVERS[k]; return `<a href="${u.page}">${lettre(k)}<h3>${u.nom}</h3><p>${u.offres.map(o => o[0]).join('<br>')}</p></a>`; }).join('')}</section>
+<section class="pellicule" aria-hidden="true">${PELLICULE.map(l => `<div class="rang"><div>${[...l, ...l].map(n => img(n, '', '(min-width:760px) 420px, 66vw')).join('')}</div></div>`).join('')}</section>
 <section class="choix"><header><h2>Quelques films</h2><a class="voir" href="projets.html">Voir tous les projets</a></header>${['tek007', 'mariage', 'dashit'].map(i => carte(PROJETS.find(p => p.id === i))).join('')}</section>
 <section class="etapes"><h2>Comment ça se passe</h2><ol>${ETAPES.map(([t, p]) => `<li><h3>${t}</h3><p>${p}</p></li>`).join('')}</ol></section>
 <section class="remise" id="remise">
-  <div class="r-gros"><strong>−<span data-compte="${REMISE}">${REMISE}</span>&nbsp;%</strong></div>
+  <div class="scene"><button type="button" class="carte3d" id="carte3d" aria-label="Carte −${REMISE} %, appuyez pour la retourner"><span class="tranche">
+    <span class="face avant">${lettre('f')}${lettre('t')}${lettre('r')}<strong>−<span data-compte="${REMISE}">${REMISE}</span>&nbsp;%</strong><span class="pied"><b>${PROMOS[0]}</b><i>Sur votre premier projet</i></span><span class="reflet"></span></span>
+    <span class="face dos"><i>Carte de parrainage</i><b id="carte-code">AMI-VOTRE-NOM</b><span class="pied"><b>−${REMISE} % pour votre ami</b><i>puis −${REMISE} % pour vous</i></span><span class="reflet"></span></span></span></button><p class="aide">Touchez la carte pour la retourner</p></div>
   <div class="r-mots"><h2>Avec un code promo</h2><p>Tapez <button type="button" class="promo" id="promo" data-code="${PROMOS[0]}">${PROMOS[0]}</button> dans votre demande : ${REMISE} % en moins sur votre premier projet.</p>
     <h2>En parrainant quelqu’un</h2><p>Créez votre code et donnez-le autour de vous. Votre ami a −${REMISE} % sur son premier projet. Quand il est réglé, vous avez −${REMISE} % sur votre prochain.</p>
     <form id="parrain" novalidate><label class="ch">Votre prénom et votre nom<input id="qui" name="qui" autocomplete="name"></label><button class="gros">Créer mon code</button></form>
     <p class="mon-code" id="mon-code" role="status"></p><button type="button" class="copier" id="partager" hidden>Partager mon code</button>
     <p class="note">Une seule remise par devis. Les codes sont vérifiés avant le devis.</p></div>
 </section>
-<section class="faq"><h2>Vos questions</h2><div>${QUESTIONS.map(([q, a]) => `<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>` + contact() + pied();
+<section class="faq"><h2>Vos questions</h2><div>${QUESTIONS.map(([q, a]) => `<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>` + contact() + pied(0);
 
 const plan = (t, ims, id = '') => `<section class="moment"${id && ` id="${id}"`}><h2>${t}</h2><div class="plans">${ims.map(([n, a]) => `<figure>${img(n, a, '(min-width:900px) 40vw, 92vw')}</figure>`).join('')}</div></section>`;
 const mariages = tete('Films de mariage, FTR', 'Films et photos de mariage par Iamfastoner, à Meaux, en France et à l’étranger.') + `<body class="u-f">` + barre('f') +
@@ -119,7 +122,7 @@ const entreprises = tete('Films d’entreprise et publicité, FTR', 'Films d’e
   projet('ifma', 'ifma-040', 'Deux boxeurs s’entraînent devant la tour Eiffel', 'Championnat d’Europe IFMA', 'Le film du championnat, tourné dans Paris avec les boxeurs. Une production FTR et GRAPES.', 'DgkwaDTNZJd', [['ifma-104', 'Gros plan sur une boxeuse, les yeux fermés'], ['ifma-072', 'Un boxeur sous les arcades']]) +
   projet('mwc', 'mwc-128', 'Le titre Meaux World Cup au-dessus de la ville', 'Meaux World Cup', 'Le teaser officiel du tournoi, avec l’association Transmission.', 'DZyCYZagEMJ', [['mwc-012', 'Un homme à lunettes dans la pénombre'], ['mwc-008', 'Un bras de platine posé sur un disque']]) +
   projet('tek', 'tek-084', 'Un boxeur place un coup sur le ring', 'Tek Fight', 'Le combat de Momotek pour le titre mondial ISKA, raconté du tapis à la victoire.', 'DZc4u-Zosu9', [['tek-056', 'Le boxeur à genoux sur le ring'], ['tek-016', 'Le boxeur assis dans son coin']]) +
-  `<section class="confiance"><h2>Ils nous ont fait confiance</h2><ul>${CLIENTS.map(c => `<li>${c}</li>`).join('')}</ul></section>` + offres('t') + `</main>` + contact('t') + pied('t');
+  `${confiance}` + offres('t') + `</main>` + contact('t') + pied('t');
 
 const planche = (id, t, p, ims, c, m) => `<section class="planche" id="${id}"><header><h2>${t}</h2><p>${p}</p>${lien(c, m)}</header><div class="bande" tabindex="0" role="group" aria-label="Images : ${t}">${ims.map(([n, a]) => img(n, a, '(min-width:760px) 520px, 80vw')).join('')}</div></section>`;
 const clips = tete('Clips musicaux et création, FTR', 'Clips, danse, portraits et visuels de sortie par Iamfastoner.') + `<body class="u-r">` + barre('r') +
@@ -135,6 +138,6 @@ const projets = tete('Tous les projets, FTR', 'Mariages, films d’entreprise, c
   <div class="filtres" role="group" aria-label="Filtrer les projets"><button type="button" data-f="" aria-pressed="true">Tout</button>${K.map(k => `<button type="button" data-f="${k}" aria-pressed="false" aria-label="${UNIVERS[k].nom}">${lettre(k)}</button>`).join('')}<p id="combien" role="status">${PROJETS.length} projets</p></div>
   <div class="grille">${PROJETS.map(carte).join('')}</div></section></main>` + contact() + pied();
 
-const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="262 120 800 800"><rect x="262" y="120" width="800" height="800" fill="#000"/><g fill="#fbe563" transform="translate(0 18)">${L.slice(0, 4).map(d => `<path d="${d}"/>`).join('')}</g></svg>`;
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="262 120 800 800"><rect x="262" y="120" width="800" height="800" fill="#000"/><g fill="#fbe563" transform="translate(0 18)">${LOGO.map(d => `<path d="${d}"/>`).join('')}</g></svg>`;
 const nb = h => h.replace(/(\d) %/g, '$1&nbsp;%').replace(/ ([:?!])/g, '&nbsp;$1');
 export default { 'index.html': nb(accueil), 'mariages.html': nb(mariages), 'entreprises.html': nb(entreprises), 'clips.html': nb(clips), 'projets.html': nb(projets), 'favicon.svg': favicon };

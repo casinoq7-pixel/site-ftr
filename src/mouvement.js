@@ -23,7 +23,7 @@
   }
   const boutons = tous('.pause'), dire = () => boutons.forEach(b => { b.setAttribute('aria-pressed', arret); b.setAttribute('aria-label', arret ? 'Relancer les vidéos' : 'Mettre les vidéos en pause'); });
   dire();
-  boutons.forEach(b => b.addEventListener('click', () => { arret = !arret; dire(); if (arret) tous('.mv').forEach(v => v.pause()); else { visibles.forEach(jouer); if (actif && splitVu) jouer(actif.querySelector('.mv')); } }));
+  boutons.forEach(b => b.addEventListener('click', () => { arret = !arret; D.documentElement.classList.toggle('stop', arret); dire(); if (arret) tous('.mv').forEach(v => v.pause()); else { visibles.forEach(jouer); if (actif && splitVu) jouer(actif.querySelector('.mv')); } }));
 
   /* ---- le logo : on entre dedans en faisant défiler ---- */
   const fen = D.querySelector('.fenetre');
@@ -46,10 +46,14 @@
   /* ---- apparitions ---- */
   if (vif) {
     const u = D.body.className, bas = innerHeight * .92, vus = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; vus.unobserve(e.target); e.target.classList.add('in'); setTimeout(() => e.target.classList.remove(...cl, 'in'), 2600); }), { rootMargin: '0px 0px -8% 0px' });
-    const cl = ['r-t', 'r-3', 'r-f', 'r-r', 'r-l'];
+    const cl = ['r-3', 'r-f', 'r-r', 'r-l', 'r-b'];
     const poser = (sel, c) => tous(sel).forEach(e => { const r = e.getBoundingClientRect(); if (r.top < bas) return; e.style.setProperty('--i', [...e.parentNode.children].indexOf(e) % 5); e.classList.add(c); vus.observe(e); });
-    poser('.confiance li', 'r-l');
-    poser('.index h2,.index h3,.choix h2,.etapes h2,.etapes h3,.remise h2,.faq h2,.offres h2,.offres h3,.contact h2,.projet h2', 'r-t');
+    /* titres : chaque mot sort de sa ligne */
+    tous('main h2,.confiance h2,.index h2,.index h3,.choix h2,.etapes h2,.etapes h3,.remise h2,.faq h2,.offres h3,.contact h2,.h-mots h1,.tous h1').filter(t => !t.closest('.planche,.moment')).forEach(t => {
+      const m = t.textContent.split(/ /); t.textContent = ''; m.forEach((x, i) => { if (i) t.append(' '); const a = D.createElement('span'), b = D.createElement('span'); a.className = 'mo'; b.textContent = x; b.style.setProperty('--i', i); a.append(b); t.append(a); });
+      const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); t.classList.add('dit-in'); } }, { rootMargin: '0px 0px -6% 0px' }); o.observe(t); });
+    poser('.confiance li', 'r-l'); poser('.etapes li,.offres li,.faq details,.index a,.acces li', 'r-b');
+    const fin = D.querySelector('.final'); if (fin) new IntersectionObserver(e => fin.classList.toggle('in', e[0].isIntersecting), { threshold: .45 }).observe(fin);
     poser('.projet>figure,.petites img,.vue', 'r-3');
     if (u === 'u-f') poser('.plans figure', 'r-f');
     poser('.bande img', 'r-r');
@@ -78,12 +82,12 @@
     d.innerHTML = '<figure><img alt=""></figure><div><button type="button" data-v="-1" aria-label="Image précédente">←</button><p aria-live="polite"></p><button type="button" data-v="1" aria-label="Image suivante">→</button><button type="button" data-v="0">Fermer</button></div>';
     D.body.append(d); const g = d.querySelector('img'), l = d.querySelector('p'); let n = 0;
     const voir = i => { n = (i + images.length) % images.length; const m = images[n]; g.src = m.srcset.split(', ').pop().split(' ')[0]; g.alt = m.alt; l.textContent = m.alt; };
-    const ouvrir = i => { voir(i); d.showModal(); };
+    const ouvrir = i => { voir(i); d.showModal(); window.lenisFTR?.stop(); };
     images.forEach((m, i) => { m.dataset.zoom = ''; m.tabIndex = 0; m.setAttribute('role', 'button'); m.setAttribute('aria-label', 'Agrandir : ' + m.alt); m.addEventListener('click', () => ouvrir(i)); m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(i); } }); });
     d.addEventListener('click', e => { const b = e.target.closest('button'); if (b) +b.dataset.v ? voir(n + +b.dataset.v) : d.close(); });
     d.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') voir(n - 1); if (e.key === 'ArrowRight') voir(n + 1); });
     let x0 = null; g.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
     g.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) voir(n + (dx < 0 ? 1 : -1)); x0 = null; });
-    d.addEventListener('close', () => images[n].focus());
+    d.addEventListener('close', () => { window.lenisFTR?.start(); images[n].focus({ preventScroll: true }); });
   }
 })();
