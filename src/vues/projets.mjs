@@ -15,4 +15,4 @@ export const PROJETS = [
 export const carte = p => `<a class="carte" data-u="${p.u}" href="${UNIVERS[p.u].page}#${p.id}"><span class="vue">${img(p.i, p.a, '100vw')}${p.f ? film(p.f) : ''}</span><span class="titre">${lettre(p.u)}<b>${p.t}</b><i>${p.p}</i></span></a>`;
 export default () => tete('Tous les projets, FTR', 'Mariages, films d’entreprise, clips : tous les projets de FTR, Iamfastoner.') + `<body class="u-p">` + barre('projets') + `<main><section class="tous"><h1>Tous les projets</h1>
   <div class="filtres" role="group" aria-label="Filtrer les projets"><button type="button" data-f="" aria-pressed="true">Tout</button>${K.map(k => `<button type="button" data-f="${k}" aria-pressed="false" aria-label="${UNIVERS[k].nom}">${lettre(k)}</button>`).join('')}<p id="combien" role="status">${PROJETS.length} projets</p></div>
-  <div class="grille">${PROJETS.map(carte).join('')}</div></section></main>` + appel() + pied('projets');
+  <div class="grille"><!--projets-->${PROJETS.map(carte).join('')}</div></section></main>` + appel() + pied('projets');

@@ -17,3 +17,9 @@
       x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.scale(1, .35 + .65 * Math.abs(Math.sin(p.b))); x.globalAlpha = .9 * Math.min(1, (H - p.y) / 120 + .1); x.fillStyle = p.c; x.beginPath(); x.moveTo(0, -p.r); x.bezierCurveTo(p.r * 1.1, -p.r * .9, p.r * .9, p.r * .7, 0, p.r); x.bezierCurveTo(-p.r * .9, p.r * .7, -p.r * 1.1, -p.r * .9, 0, -p.r); x.fill(); x.restore(); } };
   requestAnimationFrame(pas);
 })();
+/* « Et votre date ? » : le calendrier tenu dans le bureau répond tout de suite */
+(() => {
+  const j = document.getElementById('jour-j'), l = document.getElementById('libre'), prises = window.FTR?.prises; if (!j) return;
+  j.min = new Date().toLocaleDateString('en-CA');
+  j.addEventListener('change', () => { l.textContent = !j.value || !prises ? '' : prises.includes(j.value) ? 'Ce jour-là est déjà pris. Écrivez-nous quand même, on cherche une solution.' : 'Ce jour-là est encore libre.'; });
+})();

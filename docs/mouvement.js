@@ -32,7 +32,8 @@
   const fen = D.querySelector('.fenetre');
   if (fen && vif) {
     fen.classList.add('zoom');
-    const trou = fen.querySelector('.trou'), colle = fen.querySelector('.colle'), mots = tous('.dit span', fen);
+    const dit = fen.querySelector('.dit'), phrase = dit.textContent.trim().split(/ /); dit.textContent = '';
+    const trou = fen.querySelector('.trou'), colle = fen.querySelector('.colle'), mots = phrase.map((m, i) => { const e = D.createElement('span'); e.textContent = m; if (i) dit.append(' '); dit.append(e); return e; });
     const tourne = fen.querySelector('.tourne'), echos = tous('.echos path', fen), pas = [-.012, -.026, -.042, -.06, .012, .028];
     const X = 741, Y = 520, R = 39; // le plus grand plein du logo, dans la lettre R : c'est là qu'on entre
     let vw, vh, prevu = 0;
@@ -56,7 +57,7 @@
     const cl = ['r-3', 'r-f', 'r-r', 'r-l', 'r-b'];
     const poser = (sel, c) => tous(sel).forEach(e => { const r = e.getBoundingClientRect(); if (r.top < bas) return; e.style.setProperty('--i', [...e.parentNode.children].indexOf(e) % 5); e.classList.add(c); vus.observe(e); });
     /* titres : chaque mot sort de sa ligne */
-    tous('main h2:not(.etape h2),.confiance h2,.index h2,.index h3,.choix h2,.etapes h2,.etapes h3,.remise h2,.faq h2,.offres h3,.appel h2,.h-mots h1,.tous h1').filter(t => !t.closest('.u-f,.u-r')).forEach(t => {
+    tous('main h2:not(.etape h2),.confiance h2,.index h2,.index h3,.choix h2,.etapes h2,.etapes h3,.remise h2,.faq h2,.offres h3,.appel h2,.h-mots h1,.tous h1').filter(t => !t.closest('.u-f,.u-r,.textes,.offre,.merci')).forEach(t => {
       const m = t.textContent.split(/ /); t.textContent = ''; m.forEach((x, i) => { if (i) t.append(' '); const a = D.createElement('span'), b = D.createElement('span'); a.className = 'mo'; b.textContent = x; b.style.setProperty('--i', i); a.append(b); t.append(a); });
       const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); t.classList.add('dit-in'); } }, { rootMargin: '0px 0px -6% 0px' }); o.observe(t); });
     poser(u === 'u-r' ? '.etapes li' : '.etapes li,.offres li,.faq details,.index a', 'r-b');

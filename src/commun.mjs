@@ -1,6 +1,7 @@
 /* Ce que toutes les pages partagent : lettres, images, haut de page, fiche contact, portes du devis, bas de page. */
 import fs from 'node:fs';
 import { LOGO, FINI, LIGNE, COUPE, BOITE } from './lettres.mjs';
+import { bandeLogos, echapper } from './partage.mjs';
 import { MAIL, INSTA, MARCHISIO, REMISE, PROMOS, CLIENTS, TYPES, DEMO, ADRESSE } from './config.mjs';
 const IMG = JSON.parse(fs.readFileSync('src/images.json'));
 const TRACES = JSON.parse(fs.readFileSync('outils/logo-traces.json')).map(p => p.d); // sert au nom « iamfastoner »
@@ -33,7 +34,7 @@ export const tete = (titre, desc, css = '') => `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>${titre}</title>
 <meta name="description" content="${desc}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${css === 'mariages' ? '#ffffff' : '#000000'}">${DEMO ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:title" content="${titre}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${ADRESSE}og.jpg">
-<link rel="icon" href="favicon.svg"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${css ? `<link rel="stylesheet" href="${css}.css">` : ''}<script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("vif")</script><script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script></head>`;
+<link rel="icon" href="favicon.svg"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${css ? `<link rel="stylesheet" href="${css}.css">` : ''}<script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("vif")</script><!--donnees--><script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script></head>`;
 
 /* ---- haut de page ---- */
 const IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm.4 2A3.4 3.4 0 0 0 4 7.4v9.2A3.4 3.4 0 0 0 7.4 20h9.2a3.4 3.4 0 0 0 3.4-3.4V7.4A3.4 3.4 0 0 0 16.6 4H7.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>';
@@ -51,15 +52,12 @@ const fiche = `<dialog class="fiche" id="fiche" aria-labelledby="fiche-titre"><d
   <h2 id="fiche-titre">Contact</h2><p>Une date, un lieu, une idée : ça suffit pour commencer.</p>
   <ul><li><a href="mailto:${MAIL}"><b>E-mail</b><span>${MAIL}</span></a><button type="button" data-copie="${MAIL}">Copier</button></li>
     <li><a href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener"><b>Instagram</b><span>@${INSTA}</span></a></li>
-    <li><a href="iamfastoner.vcf" download><b>Enregistrer le contact</b><span>Directement dans votre répertoire</span></a></li></ul>
+    <!--telephone--><li><a href="iamfastoner.vcf" download><b>Enregistrer le contact</b><span>Directement dans votre répertoire</span></a></li></ul>
   <div class="f-devis"><b>Vous voulez un devis ?</b><a href="${devis('particulier')}">Particulier</a><a href="${devis('entreprise')}">Entreprise</a></div></div></dialog>`;
 export const VCF = ['BEGIN:VCARD', 'VERSION:3.0', 'N:;Iamfastoner;;;', 'FN:Iamfastoner (FTR)', 'ORG:FTR', 'TITLE:Films et photos', `EMAIL;TYPE=INTERNET:${MAIL}`, `URL:https://www.instagram.com/${INSTA}/`, 'END:VCARD', ''].join('\r\n');
 
-/* ---- logos clients : ils défilent ; à surface égale quelle que soit leur forme ---- */
-const fois = Math.max(1, Math.ceil(9 / CLIENTS.length));
-const haut = (w, h) => Math.min(1.32, Math.max(.5, Math.sqrt(1.55 * h / w))).toFixed(2);
-const suite = n => CLIENTS.map(([t, f, w, h]) => `<li${n ? ' aria-hidden="true"' : ''}><img src="logos/${f}" alt="${n ? '' : t}" width="${w}" height="${h}" style="--h:${haut(w, h)}"></li>`).join('');
-export const confiance = `<section class="confiance"><h2>Ils nous ont fait confiance</h2><div class="tapis"><ul>${Array.from({ length: fois * 2 }, (_, i) => suite(i)).join('')}</ul></div></section>`;
+/* ---- logos clients ; les blocs <!--nom--> sont remplis par le serveur avec ce qui vient du bureau (serveur/page.js) ---- */
+export const confiance = `<section class="confiance"><h2>Ils nous ont fait confiance</h2><div class="tapis"><ul><!--logos-->${bandeLogos(CLIENTS.map(([t, f, w, h]) => [t, 'logos/' + f, w, h]))}<!--/logos--></ul></div></section>`;
 
 /* ---- deux portes vers le devis ---- */
 const PORTES = { particulier: ['Particulier', 'Mariage, clip, création, photos', 'mariages', 'mariage-034'], entreprise: ['Entreprise', 'Film d’entreprise, publicité, événement', 'entreprises', 'ifma-040'] };
@@ -74,5 +72,7 @@ export const etapes = `<section class="etapes"><h2>Comment ça se passe</h2><ol>
 
 /* ---- bas de page ---- */
 export const pied = (u, js = []) => `<footer>${UNIVERS[u] ? `<nav class="autres" aria-label="Les autres univers">${K.filter(k => k !== u).map(k => `<a href="${UNIVERS[k].page}" data-u="${k}"><span class="a-photo">${img(UNIVERS[k].photo, '', '(min-width:760px) 50vw, 100vw', { pos: UNIVERS[k].pos })}${film(UNIVERS[k].film)}</span>${lettre(k)}<span class="a-mots"><b>${UNIVERS[k].nom}</b><i>${UNIVERS[k].phrase}</i></span></a>`).join('')}</nav>` : ''}
-  <div class="final">${logo()}</div><div class="bas">${nom('nom')}<p>Films et photos. Meaux, France.</p><p><a href="mailto:${MAIL}" data-contact>Contact</a><a href="devis.html">Demander un devis</a><a href="projets.html">Tous les projets</a><a href="index.html#remise">Codes et parrainage</a><a href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener">Instagram</a></p></div></footer>${fiche}${[...js, 'site.js', 'lenis.min.js', 'mouvement.js', 'effets.js'].map(f => `<script src="${f}" defer></script>`).join('')}</body></html>`;
-export { MAIL, INSTA, REMISE, PROMOS, CLIENTS, TYPES, LOGO };
+  <div class="final">${logo()}</div><div class="bas">${nom('nom')}<p>Films et photos. Meaux, France.</p><p><a href="mailto:${MAIL}" data-contact>Contact</a><a href="devis.html">Demander un devis</a><a href="projets.html">Tous les projets</a><a href="index.html#remise">Codes et parrainage</a><a href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener">Instagram</a><a href="mentions.html">Mentions légales</a></p></div></footer>${fiche}${[...js, 'site.js', 'lenis.min.js', 'mouvement.js', 'effets.js', 'cine.js'].map(f => `<script src="${f}" defer></script>`).join('')}</body></html>`;
+/* ce que le bureau ajoute dans une page d'univers : ses derniers projets, puis les avis */
+export const ajouts = '<!--nouveaux-->', avis = '<!--avis-->';
+export { echapper, MAIL, INSTA, REMISE, PROMOS, CLIENTS, TYPES, LOGO };

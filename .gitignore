@@ -3,3 +3,5 @@ node_modules/
 sources/
 src/img/
 apercu-telephone/
+.wrangler/
+.dev.vars

@@ -1,4 +1,4 @@
-import { UNIVERS, REMISE, MAIL, tete, barre, pied, appel, confiance, etapes, offres, devis, lettre, img, film, pause, lien } from '../commun.mjs';
+import { UNIVERS, REMISE, MAIL, tete, barre, pied, appel, confiance, etapes, offres, ajouts, avis, devis, lettre, img, film, pause, lien } from '../commun.mjs';
 /* une fiche par film : uniquement ce qui est écrit dans la publication d'origine */
 const projet = (id, n, alt, t, p, c, faits, petites) => `<article class="projet" id="${id}"><figure>${img(n, alt, '(min-width:900px) 66vw, 100vw')}${film(id)}</figure><div class="p-mots"><h2>${t}</h2><div><p>${p}</p><dl>${faits.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${lien(c, 'Voir le film')}</div></div><div class="petites">${petites.map(([m, a]) => img(m, a, '(min-width:900px) 33vw, 50vw')).join('')}</div></article>`;
 const u = UNIVERS.t;
@@ -8,4 +8,4 @@ export default () => tete('Films d’entreprise et publicité, FTR', 'Films d’
   projet('ifma', 'ifma-040', 'Deux boxeurs s’entraînent devant la tour Eiffel', 'Championnat d’Europe IFMA', 'Le film du championnat, tourné dans Paris avec les boxeurs.', 'DgkwaDTNZJd', [['Format', 'Film d’événement'], ['Lieu', 'Paris'], ['Production', 'FTR et GRAPES']], [['ifma-104', 'Gros plan sur une boxeuse, les yeux fermés'], ['ifma-072', 'Un boxeur sous les arcades']]) +
   projet('mwc', 'mwc-128', 'Le titre Meaux World Cup au-dessus de la ville', 'Meaux World Cup', 'Le teaser officiel du tournoi de football de la ville.', 'DZyCYZagEMJ', [['Format', 'Teaser officiel'], ['Lieu', 'Meaux, été 2026'], ['Avec', 'Association Transmission']], [['mwc-012', 'Un homme à lunettes dans la pénombre'], ['mwc-008', 'Un bras de platine posé sur un disque']]) +
   projet('tek', 'tek-084', 'Un boxeur place un coup sur le ring', 'Tek Fight', 'Le combat de Momotek pour le titre mondial ISKA, raconté du tapis à la victoire.', 'DZc4u-Zosu9', [['Format', 'Récit d’un combat'], ['Titre en jeu', 'Champion du monde ISKA'], ['Avec', 'Momotek']], [['tek-056', 'Le boxeur à genoux sur le ring'], ['tek-016', 'Le boxeur assis dans son coin']]) +
-  offres('t') + etapes + `</main>` + appel('Parlons de votre projet.', '', ['entreprise', 'particulier']) + pied('t');
+  ajouts + offres('t') + avis + etapes + `</main>` + appel('Parlons de votre projet.', '', ['entreprise', 'particulier']) + pied('t');

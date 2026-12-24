@@ -1,4 +1,4 @@
-import { K, UNIVERS, LOGO, REMISE, PROMOS, tete, barre, pied, appel, confiance, etapes, lettre, logo, img, film, pause } from '../commun.mjs';
+import { K, UNIVERS, LOGO, REMISE, PROMOS, tete, barre, pied, appel, avis, confiance, etapes, lettre, logo, img, film, pause } from '../commun.mjs';
 import { PROJETS, carte } from './projets.mjs';
 const PELLICULE = [['mariage-034', 'tek7-064', 'dymak-01', 'ifma-072', 'mariage-074', 'dashit-072', 'mwc-012'], ['tek-084', 'mariage-082', 'f2f-06', 'tek7-088', 'mariage-020', 'dashit-048', 'ifma-076']];
 const QUESTIONS = [
@@ -16,12 +16,12 @@ export default () => tete('FTR, Iamfastoner', 'Films de mariage, films d’entre
 <div class="socle"><p>Films et photos. Meaux, France.</p><a class="descendre" href="#suite"><span>Entrer dans le logo</span></a><p class="s-code"><a href="#remise">−${REMISE} %<span> avec le code</span> ${PROMOS[0]}</a>${pause}</p></div>
 <section class="fenetre" id="suite" aria-label="FTR, c’est Iamfastoner"><div class="colle"><div class="fond">${img('tek7-032', '', '100vw')}${film('tout')}</div>
   <svg class="trou" viewBox="250 330 820 350" aria-hidden="true"><g class="tourne"><path class="plein" fill-rule="evenodd" d="M-9000-9000H11000V11000H-9000Z${LOGO.join('')}"/><g class="echos">${'x'.repeat(6).split('').map(() => `<path d="${LOGO.join('')}"/>`).join('')}</g></g></svg>
-  <p class="dit">${'FTR, c’est Iamfastoner. On filme des mariages, des entreprises et des artistes, à Meaux, à Paris et là où le projet nous emmène.'.split(' ').map(m => `<span>${m}</span>`).join(' ')}</p></div></section>
+  <p class="dit">FTR, c’est Iamfastoner. On filme des mariages, des entreprises et des artistes, à Meaux, à Paris et là où le projet nous emmène.</p></div></section>
 ${confiance}
 <section class="index"><h2>Ce qu’on propose</h2>${K.map(k => { const u = UNIVERS[k]; return `<a href="${u.page}" data-u="${k}">${lettre(k)}<h3>${u.nom}</h3><p>${u.offres.map(o => o[0]).join('<br>')}</p></a>`; }).join('')}</section>
 <section class="pellicule" aria-hidden="true">${PELLICULE.map(l => `<div class="rang"><div>${[...l, ...l].map(n => img(n, '', '(min-width:2100px) 20vw, (min-width:760px) 420px, 66vw')).join('')}</div></div>`).join('')}</section>
 <section class="choix"><header><h2>Quelques films</h2><a class="voir" href="projets.html">Voir tous les projets</a></header>${['tek007', 'mariage', 'dashit'].map(i => carte(PROJETS.find(p => p.id === i))).join('')}</section>
-${etapes}
+${avis}${etapes}
 <section class="remise" id="remise">
   <div class="scene"><button type="button" class="carte3d" id="carte3d" aria-label="Carte −${REMISE} %, appuyez pour la retourner"><span class="tranche">
     <span class="face avant">${logo()}<strong>−<span data-compte="${REMISE}">${REMISE}</span>&nbsp;%</strong><span class="pied"><b>${PROMOS[0]}</b><i>Sur votre premier projet</i></span><span class="reflet"></span></span>
