@@ -1,15 +1,15 @@
 /* Ce que toutes les pages partagent : lettres, images, haut de page, fiche contact, portes du devis, bas de page. */
 import fs from 'node:fs';
-import { LOGO, FINI, LIGNE, COUPE, BOITE } from './lettres.mjs';
+import { LOGO, FINI, LIGNE, DEPART, ARRIVEE, BOITE } from './lettres.mjs';
 import { bandeLogos, echapper } from './partage.mjs';
 import { MAIL, INSTA, MARCHISIO, REMISE, PROMOS, CLIENTS, TYPES, DEMO, ADRESSE } from './config.mjs';
 const IMG = JSON.parse(fs.readFileSync('src/images.json'));
 const TRACES = JSON.parse(fs.readFileSync('outils/logo-traces.json')).map(p => p.d); // sert au nom « iamfastoner »
 export const K = ['f', 't', 'r'];
 
-/* ---- logo : chaque lettre a sa forme finie ; .coupe est sa part du logo entier, montrée seulement pendant l'ouverture ---- */
+/* ---- logo : chaque lettre a sa forme finie ; vt = 2 : elle porte aussi son morceau du logo entier, pour l'ouverture ---- */
 let num = 0;
-export const lettre = (k, vt) => { const [x, w] = BOITE[k], id = 'c' + ++num; return `<svg class="l l-${k}" viewBox="${x} 378 ${w} 248" data-x="${x}" data-w="${w}"${vt ? ` style="view-transition-name:lettre-${k}"` : ''} aria-hidden="true"><path class="fini" d="${FINI[k]}"/>${vt === 2 ? `<clipPath id="${id}"><path d="${COUPE[k]}"/></clipPath><path class="coupe" clip-path="url(#${id})" d="${LOGO.join('')}"/>` : ''}${vt ? `<clipPath id="${id}l"><path d="${FINI[k]}"/></clipPath><g clip-path="url(#${id}l)"><path class="ligne" pathLength="1" d="${LIGNE[k]}"/></g>` : ''}</svg>`; };
+export const lettre = (k, vt) => { const [x, w] = BOITE[k], id = 'c' + ++num; return `<svg class="l l-${k}" viewBox="${x} 378 ${w} 248" data-x="${x}" data-w="${w}"${vt === 2 ? ` data-de="${DEPART[k]}" data-vers="${ARRIVEE[k]}"` : ''}${vt ? ` style="view-transition-name:lettre-${k}"` : ''} aria-hidden="true"><path class="fini" d="${FINI[k]}"/>${vt ? `<clipPath id="${id}l"><path d="${FINI[k]}"/></clipPath><g clip-path="url(#${id}l)"><path class="ligne" pathLength="1" d="${LIGNE[k]}"/></g>` : ''}</svg>`; };
 export const logo = (c = '') => `<svg class="logo ${c}" viewBox="308 374 702 255" aria-hidden="true">${LOGO.map(d => `<path pathLength="1" d="${d}"/>`).join('')}</svg>`;
 export const nom = c => `<svg class="${c}" viewBox="315 637 704 26" aria-hidden="true"><path fill-rule="evenodd" d="${TRACES.slice(4).join('')}"/></svg>`;
 export const img = (n, alt, sizes, o = {}) => { const i = IMG[n]; if (!i) throw new Error('image absente : ' + n);

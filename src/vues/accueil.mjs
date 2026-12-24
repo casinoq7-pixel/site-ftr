@@ -10,7 +10,7 @@ const QUESTIONS = [
 ];
 export default () => tete('FTR, Iamfastoner', 'Films de mariage, films d’entreprise et clips musicaux. Choisissez une lettre.') + `<body class="accueil">` + barre('accueil') + `
 <h1 class="cache">FTR, Iamfastoner : mariages, entreprises, clips et création</h1>
-<section class="split" id="haut" aria-label="Choisissez un univers">
+<section class="split" id="haut" data-logo="${LOGO.join('')}" aria-label="Choisissez un univers">
   ${K.map(k => { const u = UNIVERS[k]; return `<a class="pan p-${k}" href="${u.page}"><span class="photo" style="view-transition-name:photo-${k}">${img(u.photo, '', '(min-width:760px) 50vw, 100vw', { vite: 1, pos: u.pos })}${film(u.film)}</span>${lettre(k, 2)}<span class="mots"><b><span>${u.nom}</span></b><i><span>${u.phrase}</span></i></span><span class="minute"></span></a>`; }).join('')}
 </section>
 <div class="socle"><p>Films et photos. Meaux, France.</p><a class="descendre" href="#suite"><span>Entrer dans le logo</span></a><p class="s-code"><a href="#remise">−${REMISE} %<span> avec le code</span> ${PROMOS[0]}</a>${pause}</p></div>

@@ -19,6 +19,23 @@ export const LIGNE = {
   t: 'M498 440C502 408 516 394 540 394H812M606 630L623 524C627 502 637 492 654 492H700',
   r: 'M718 440C722 408 736 394 760 394H928C968 394 990 416 990 451C990 480 976 501 950 508M707 630L723 535C728 505 736 492 752 492H905M916 554C940 553 950 558 960 574L994 630',
 };
-/* la part de chaque lettre dans le logo entier, pour l'ouverture */
-export const COUPE = { f: 'M300 370H550V450H590V640H300Z', t: 'M549 370H725V450H700L690 640H590V450H549Z', r: 'M724 370H1020V640H690L699 450H724Z' };
+/* L'ouverture : chaque lettre part de son morceau du logo entier (DEPART) et prend sa forme finie (ARRIVEE).
+   Les deux tracés ont les mêmes points dans le même ordre, tout en courbes : intro.js passe de l'un à l'autre. */
+const courbes = d => {
+  let x = 0, y = 0, o = '', m; const r = /([MHVLQCZ])([^MHVLQCZ]*)/g, a = n => +n.toFixed(2), c = (...n) => { o += 'C' + n.map(a).join(' '); [x, y] = n.slice(-2); }, droite = (u, v) => c(x + (u - x) / 3, y + (v - y) / 3, x + (u - x) * 2 / 3, y + (v - y) * 2 / 3, u, v);
+  while ((m = r.exec(d))) { const n = (m[2].match(/-?[\d.]+/g) || []).map(Number);
+    if (m[1] === 'M') { [x, y] = n; o += `M${x} ${y}`; } else if (m[1] === 'H') droite(n[0], y); else if (m[1] === 'V') droite(x, n[0]); else if (m[1] === 'L') droite(...n); else if (m[1] === 'C') c(...n); else if (m[1] === 'Q') c(x + (n[0] - x) * 2 / 3, y + (n[1] - y) * 2 / 3, n[2] + (n[0] - n[2]) * 2 / 3, n[3] + (n[1] - n[3]) * 2 / 3, n[2], n[3]); else o += 'Z'; }
+  return o;
+};
+const DE = {
+  f: 'M404 378.6H554Q554 378.6 554 391C554 410 554 425 554 436.8H357Q348.5 437 350 427C354 397 372 378.6 404 378.6Z' + F_BRAS,
+  t: 'M546 378.6H729Q729 378.6 729 396C729 412 729 425 729 436.8H546Q546 436.8 546 419C546 405 546 390 546 378.6Z' + 'M607.4 476H667Q675.3 476 675.3 484.3L675.3 616.7C675.3 622.2 672.5 625 667 625H607.4Q599 625 599 616.7L599 484.3C599 478.8 601.9 476 607.4 476Z',
+  r: 'M721 378.6H938Q950 379 957 390L1003 479C1012 499 996 525.6 968 525.6H793Q781 525.6 781 538L781 613Q781 625 770 625H711Q700 625 700 614L700 512C700 490 712 476 733 476H921Q931 476 926 464L915 444Q911 436.8 902 436.8H721Q721 436.8 721 427C721 410 721 395 721 378.6Z' + R_JAMBE,
+};
+const VERS = {
+  f: FINI.f, t: FINI.t,
+  r: 'M760 378.6H930C978 378.6 1006 406 1006 451L1006 451C1006 497 977 525.6 930 525.6H796Q786 526 783 539L769 612Q766 625 757 625H701Q690 625 692 614L707 532C713 496 724 476 748 476H908C922 476 930 468 930 456.5L930 456.5C930 445 922 436.8 908 436.8H713Q704.5 436.8 706 427C710 397 728 378.6 760 378.6ZM884 538.3H926C950 538.3 962 545 972 562L1002 611Q1009 625 995 625H948C926 625 914 617 904 600L876 552Q869 538.3 884 538.3Z',
+};
+export const DEPART = {}, ARRIVEE = {};
+for (const k of ['f', 't', 'r']) { DEPART[k] = courbes(DE[k]); ARRIVEE[k] = courbes(VERS[k]); if (DEPART[k].replace(/[^MCZ]/g, '') !== ARRIVEE[k].replace(/[^MCZ]/g, '')) throw Error(`Lettre ${k} : les deux tracés n'ont pas les mêmes points`); }
 export const BOITE = { f: [312, 285], t: [485, 319], r: [690, 318] };
