@@ -10,6 +10,9 @@ import { json, preparer } from './commun.js';
 import { contenuDuSite, habiller } from './page.js';
 import { media } from './media.js';
 import { FR } from '../src/langue.mjs';
+import { ADRESSE } from '../src/config.mjs';
+
+const SITE = new URL(ADRESSE).hostname;
 
 const API = new Map(Object.entries({ acces, bureau, code, demande, fichier, proposition, visite }));
 const PRIVEES = new Set(['bureau', 'proposition', 'en-proposal']);
@@ -30,6 +33,8 @@ async function servirPage(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), [, dossier, nom, reste] = url.pathname.split('/');
+    /* une seule adresse, toujours sécurisée */
+    if (url.hostname === `www.${SITE}` || (url.hostname === SITE && url.protocol === 'http:')) return Response.redirect(`https://${SITE}${url.pathname}${url.search}`, 301);
     try {
       if (dossier === 'media' && reste === undefined) return ['GET', 'HEAD'].includes(request.method) ? await media(request, env, nom || '') : json({}, 405);
       if (dossier === 'api') {
