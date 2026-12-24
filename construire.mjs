@@ -1,5 +1,5 @@
 /* node construire.mjs : fabrique le site complet dans docs/ (le dossier que GitHub Pages publie) */
-import fs from 'node:fs'; import { createHash } from 'node:crypto'; import pages from './src/pages.mjs';
+import fs from 'node:fs'; import { createHash } from 'node:crypto'; import pages from './src/pages.mjs'; import { ADRESSE } from './src/config.mjs';
 /* Au-delà de 2100 px de large (écran 4K), tout grandit avec l'écran : chaque « 24px » du CSS devient « 24 fois --u ». Les media queries restent en px. */
 const css = {}; for (const f of fs.readdirSync('src').filter(f => f.endsWith('.css'))) css[f] = fs.readFileSync('src/' + f, 'utf8').replace(/@media[^{]+\{|--u:[^;]+;|(?<![\w#.-])(-?\d*\.?\d+)px/g, (m, n) => n === undefined || +n === 0 ? m : `calc(${n}*var(--u))`);
 /* chaque fichier porte l'empreinte de son contenu : une mise à jour s'affiche sans attendre le cache */
@@ -15,4 +15,4 @@ fs.cpSync('src/film', 'docs/film', { recursive: true }); fs.cpSync('src/logos', 
 for (const f in css) fs.writeFileSync('docs/' + f, css[f]);
 for (const f of fs.readdirSync('src').filter(f => f.endsWith('.js') || f === 'og.jpg')) fs.copyFileSync('src/' + f, 'docs/' + f);
 for (const f of BUREAU) fs.writeFileSync('docs/' + f, fs.readFileSync('src/' + f, 'utf8').replace(/(from '\.\/bureau-\w+\.js)'/g, `$1?v=${vb}'`));
-fs.writeFileSync('docs/.nojekyll', ''); console.log(utiles.size + ' images');
+fs.writeFileSync('docs/.nojekyll', ''); fs.writeFileSync('docs/CNAME', new URL(ADRESSE).hostname + '\n'); console.log(utiles.size + ' images');
