@@ -186,7 +186,7 @@ dialog{border:0;padding:0;color:inherit}.menu{width:100%;max-width:none;height:1
 .dos .pied b{font-size:3.7cqw}.dos .pied i{font-size:3.3cqw}.pied>*{white-space:nowrap}
 .aide{font-size:15px}
 /* ---- barre, liens, boutons ---- */
-.barre{transition:translate .45s cubic-bezier(.2,.8,.2,1)}.barre.haut{translate:0 -100%}
+.barre{transition:translate .45s cubic-bezier(.2,.8,.2,1)}.barre.haut{translate:0 calc(-100% - 3px)}
 .gros{position:relative;overflow:hidden;isolation:isolate;transition:color .35s,translate .4s cubic-bezier(.2,.8,.2,1)}.gros::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--sur,var(--fort));translate:0 101%;transition:translate .4s cubic-bezier(.7,0,.15,1)}.remise .gros{--sur:#fff}.u-t .offres .gros{--sur:#444}
 @media(hover:hover){.gros:hover::before{translate:0 0}.remise .gros:hover{color:#000}.ftr a:hover .l{animation:bascule .6s cubic-bezier(.2,.9,.2,1)}.index a{position:relative;isolation:isolate;transition:padding .45s cubic-bezier(.2,.8,.2,1)}.index a::before{content:'';position:absolute;inset:0 calc(var(--m)*-1);background:var(--j);z-index:-1;scale:1 0;transform-origin:50% 100%;transition:scale .45s cubic-bezier(.7,0,.15,1)}.index a:hover::before{scale:1 1}.index a:hover,.index a:hover p{color:#000}.index a:hover{padding-left:24px}.index a:hover .l{animation:bascule .6s cubic-bezier(.2,.9,.2,1)}}
 .voir,.copier{transition:translate .4s cubic-bezier(.2,.8,.2,1)}.vue{transition:transform .5s cubic-bezier(.2,.8,.2,1)}

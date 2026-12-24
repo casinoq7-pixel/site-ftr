@@ -32,7 +32,7 @@ export const UNIVERS = {
 
 export const tete = (titre, desc, css = '') => `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>${titre}</title>
-<meta name="description" content="${desc}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${css === 'mariages' ? '#ffffff' : '#000000'}">${DEMO ? '<meta name="robots" content="noindex">' : ''}
+<meta name="description" content="${desc}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000">${DEMO ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:title" content="${titre}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${ADRESSE}og.jpg">
 <!--versions--><link rel="icon" href="favicon.svg"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${css ? `<link rel="stylesheet" href="${css}.css">` : ''}<script>T=function(s,o){return(window.MOTS&&MOTS[s]||s).replace(/\\{(\\w+)\\}/g,function(_,k){return o[k]})};document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("vif")</script><!--donnees--><script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script></head>`;
 

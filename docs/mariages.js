@@ -1,21 +1,23 @@
-/* Page mariages : la plume, les rameaux, les pétales et l'enveloppe. */
+/* Page mariages : on entre dans le F en faisant défiler, et le film prend tout l'écran. */
 (() => {
-  const D = document, vif = D.documentElement.classList.contains('vif'); if (!vif) return;
-  const tous = s => [...D.querySelectorAll(s)];
-  const vu = (els, c, m = '0px 0px -12% 0px') => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { o.unobserve(e.target); e.target.classList.add(c); } }), { rootMargin: m }); els.forEach(e => o.observe(e)); };
-  D.fonts.ready.then(() => requestAnimationFrame(() => { vu(tous('.plume'), 'ecrit'); vu(tous('.fp-image,.moment header,.carton'), 'in'); vu(tous('.pli'), 'in', '0px 0px -34% 0px'); }));
-
-  /* ---- pétales : ils tombent doucement et s'écartent de la souris ---- */
-  const c = D.querySelector('.petales'), x = c.getContext('2d'); let W, H, k, visible = true, sx = -999, sy = -999;
-  const taille = () => { k = Math.min(devicePixelRatio, 2); W = c.clientWidth; H = c.clientHeight; c.width = W * k; c.height = H * k; }; taille(); addEventListener('resize', taille);
-  const T = ['#eccfc9', '#f3ded9', '#e4bdb6', '#f6e7e3'], n = W < 760 ? 14 : 26, neuf = (p = {}) => Object.assign(p, { x: Math.random() * W, y: -30 - Math.random() * H, r: (7 + Math.random() * 10) * Math.max(1, W / 1500), a: Math.random() * 6.3, va: (Math.random() - .5) * .025, b: Math.random() * 6.3, vb: .012 + Math.random() * .02, v: (.35 + Math.random() * .55) * Math.max(1, H / 900), d: Math.random() * 6.3, c: T[Math.random() * 4 | 0], vx: 0 });
-  const P = Array.from({ length: n }, () => { const p = neuf(); p.y = Math.random() * H * .8 - 40; return p; });
-  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(c);
-  addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); sx = e.clientX - r.left; sy = e.clientY - r.top; }, { passive: true });
-  const pas = t => { requestAnimationFrame(pas); if (!visible || D.documentElement.classList.contains('stop')) return; x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, W, H);
-    for (const p of P) { const dx = p.x - sx, dy = p.y - sy, q = Math.hypot(dx, dy); if (q < 120) p.vx += dx / q * .22; p.vx *= .95; p.x += Math.sin(t / 1700 + p.d) * .55 + p.vx; p.y += p.v; p.a += p.va; p.b += p.vb; if (p.y > H + 30) neuf(p);
-      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.scale(1, .35 + .65 * Math.abs(Math.sin(p.b))); x.globalAlpha = .9 * Math.min(1, (H - p.y) / 120 + .1); x.fillStyle = p.c; x.beginPath(); x.moveTo(0, -p.r); x.bezierCurveTo(p.r * 1.1, -p.r * .9, p.r * .9, p.r * .7, 0, p.r); x.bezierCurveTo(-p.r * .9, p.r * .7, -p.r * 1.1, -p.r * .9, 0, -p.r); x.fill(); x.restore(); } };
-  requestAnimationFrame(pas);
+  const D = document, o = D.querySelector('.ouvre'); if (!o || !D.documentElement.classList.contains('vif')) return;
+  const q = s => o.querySelector(s), scene = q('.o-scene'), fond = q('.o-fond'), trou = q('.o-trou'), place = q('.o-place'), grille = q('.o-grille'), mots = q('.o-mots');
+  const BX = 312, BY = 378, BL = 285, BH = 248, X = 470, Y = 407.7, R = 28; /* la boîte du F, et le cœur de sa barre du haut : c'est là qu'on entre */
+  let W, H, x0, y0, s0, s1, prevu = 0, large = 0;
+  const dessiner = () => { prevu = 0; if (!o.classList.contains('zoom-f')) return; const b = o.getBoundingClientRect(); if (b.bottom < -50) return;
+    const p = Math.min(1, Math.max(0, -b.top / (b.height - H))), z = Math.min(1, p / .72), k = z * z * (3 - 2 * z), s = s0 * (s1 / s0) ** k, px = x0 + (W / 2 - x0) * k, py = y0 + (H / 2 - y0) * k;
+    trou.setAttribute('viewBox', `${X - px / s} ${Y - py / s} ${W / s} ${H / s}`); trou.style.visibility = z >= 1 ? 'hidden' : '';
+    /* le film garde la taille de ce qu'on voit à travers la lettre */
+    const g = Math.max(0, px - (X - BX) * s), h = Math.max(0, py - (Y - BY) * s), d = Math.min(W, px + (BX + BL - X) * s), f = Math.min(H, py + (BY + BH - Y) * s), e = Math.min(1, Math.max((d - g) / W, (f - h) / H) * 1.01);
+    fond.style.transform = `translate(${(g + d) / 2 - W * e / 2}px,${(h + f) / 2 - H * e / 2}px) scale(${e})`;
+    o.style.setProperty('--mots', Math.max(0, 1 - z * 4).toFixed(3)); o.toggleAttribute('data-dedans', z > .25); o.toggleAttribute('data-fini', p > .7); };
+  const mesurer = () => { o.classList.add('zoom-f'); W = scene.clientWidth; H = scene.clientHeight; large = innerWidth;
+    /* écran trop bas pour tout montrer d'un coup : la page reste simple, sans zoom */
+    const m = mots.getBoundingClientRect(), l = place.getBoundingClientRect(), c = grille.getBoundingClientRect();
+    if (Math.min(m.top, l.top) < c.top + 8 || Math.max(m.bottom, l.bottom) > c.bottom - 8) { o.classList.remove('zoom-f'); fond.style.transform = ''; return; }
+    const a = scene.getBoundingClientRect(), r = place.getBoundingClientRect(); s0 = r.width / BL; s1 = Math.hypot(W, H) / 2 / R; x0 = r.left - a.left + (X - BX) * s0; y0 = r.top - a.top + (Y - BY) * s0; dessiner(); };
+  addEventListener('scroll', () => { prevu ||= requestAnimationFrame(dessiner); }, { passive: true });
+  addEventListener('resize', () => { if (innerWidth !== large || scene.clientHeight !== H) mesurer(); }); mesurer(); D.fonts.ready.then(mesurer); addEventListener('load', mesurer);
 })();
 /* « Et votre date ? » : le calendrier tenu dans le bureau répond tout de suite */
 (() => {
