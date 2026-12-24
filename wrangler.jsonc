@@ -3,7 +3,13 @@
   "name": "site-ftr",
   "main": "serveur/index.js",
   "compatibility_date": "2026-10-01",
-  "workers_dev": true,
+  // les adresses du site ; l'adresse provisoire workers.dev est fermée
+  "routes": [
+    { "pattern": "fastoner.com", "custom_domain": true },
+    { "pattern": "www.fastoner.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
   // docs/ est déjà fabriqué par construire.mjs. Les pages passent par le serveur, qui y pose ce qui a été changé dans le bureau.
   "assets": { "directory": "./docs", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "404-page", "run_worker_first": ["/", "/en", "/api/*", "/media/*", "/*.html", "/*.vcf"] },
   "d1_databases": [{ "binding": "DB", "database_name": "site-ftr-db" }],
