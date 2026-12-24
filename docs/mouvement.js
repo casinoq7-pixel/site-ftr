@@ -24,7 +24,7 @@
     setInterval(() => { if (split.dataset.ouvert && splitVu && !survol && !arret && !D.hidden && Date.now() - t > 4200) suivant(); }, 200);
     if (matchMedia('(hover: hover)').matches) ps.forEach((p, n) => { p.addEventListener('pointerenter', () => { survol = true; i = n; if (split.dataset.ouvert) activer(p); }); p.addEventListener('pointerleave', () => { survol = false; t = Date.now(); }); });
   }
-  const boutons = tous('.pause'), dire = () => boutons.forEach(b => { b.setAttribute('aria-pressed', arret); b.setAttribute('aria-label', arret ? 'Relancer les vidéos' : 'Mettre les vidéos en pause'); });
+  const boutons = tous('.pause'), dire = () => boutons.forEach(b => { b.setAttribute('aria-pressed', arret); b.setAttribute('aria-label', arret ? T('Relancer les vidéos') : T('Mettre les vidéos en pause')); });
   dire();
   boutons.forEach(b => b.addEventListener('click', () => { arret = !arret; D.documentElement.classList.toggle('stop', arret); dire(); if (arret) tous('.mv').forEach(v => v.pause()); else { visibles.forEach(jouer); if (actif && splitVu) jouer(actif.querySelector('.mv')); } }));
 
@@ -73,7 +73,7 @@
   if (filtres.length) {
     const cartes = tous('.grille .carte');
     const ranger = () => { const v = cartes.filter(c => !c.hidden); cartes.forEach(c => c.classList.remove('grande')); v.forEach((c, i) => c.classList.toggle('grande', i % 3 === 0 && !(v.length % 3 === 2 && i === v.length - 2))); };
-    const filtrer = f => { filtres.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); cartes.forEach(c => { c.hidden = !!f && c.dataset.u !== f; }); ranger(); const n = cartes.filter(c => !c.hidden).length; D.getElementById('combien').textContent = n + (n > 1 ? ' projets' : ' projet'); };
+    const filtrer = f => { filtres.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); cartes.forEach(c => { c.hidden = !!f && c.dataset.u !== f; }); ranger(); const n = cartes.filter(c => !c.hidden).length; D.getElementById('combien').textContent = n > 1 ? T('{n} projets', { n }) : T('{n} projet', { n }); };
     ranger();
     filtres.forEach(b => b.addEventListener('click', () => {
       if (!vif || !D.startViewTransition) return filtrer(b.dataset.f);
@@ -85,12 +85,12 @@
   /* ---- images en grand ---- */
   const images = tous('.album img,.petites img,.tirage img');
   if (images.length && window.HTMLDialogElement) {
-    const d = D.createElement('dialog'); d.className = 'ecran'; d.setAttribute('aria-label', 'Image en grand');
-    d.innerHTML = '<figure><img alt=""></figure><div><button type="button" data-v="-1" aria-label="Image précédente">←</button><p aria-live="polite"></p><button type="button" data-v="1" aria-label="Image suivante">→</button><button type="button" data-v="0">Fermer</button></div>';
+    const d = D.createElement('dialog'); d.className = 'ecran'; d.setAttribute('aria-label', T('Image en grand'));
+    d.innerHTML = '<figure><img alt=""></figure><div><button type="button" data-v="-1" aria-label="' + T('Image précédente') + '">←</button><p aria-live="polite"></p><button type="button" data-v="1" aria-label="' + T('Image suivante') + '">→</button><button type="button" data-v="0">' + T('Fermer') + '</button></div>';
     D.body.append(d); const g = d.querySelector('img'), l = d.querySelector('p'); let n = 0;
     const voir = i => { n = (i + images.length) % images.length; const m = images[n]; g.src = m.srcset.split(', ').pop().split(' ')[0]; g.alt = m.alt; l.textContent = m.alt; };
     const ouvrir = i => { voir(i); d.showModal(); window.lenisFTR?.stop(); };
-    images.forEach((m, i) => { m.dataset.zoom = ''; m.tabIndex = 0; m.setAttribute('role', 'button'); m.setAttribute('aria-label', 'Agrandir : ' + m.alt); m.addEventListener('click', () => ouvrir(i)); m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(i); } }); });
+    images.forEach((m, i) => { m.dataset.zoom = ''; m.tabIndex = 0; m.setAttribute('role', 'button'); m.setAttribute('aria-label', T('Agrandir : {a}', { a: m.alt })); m.addEventListener('click', () => ouvrir(i)); m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(i); } }); });
     d.addEventListener('click', e => { const b = e.target.closest('button'); if (b) +b.dataset.v ? voir(n + +b.dataset.v) : d.close(); });
     d.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') voir(n - 1); if (e.key === 'ArrowRight') voir(n + 1); });
     let x0 = null; g.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });

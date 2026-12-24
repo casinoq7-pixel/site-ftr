@@ -1,11 +1,12 @@
 /* Le bureau privé de FTR. L'adresse (#demandes, #devis/nouveau…) dit quel écran est ouvert : le bouton Retour du téléphone marche. */
-import { $, e, s, euros, rond, tenir, jour, long, heure, iso, quand, appel, poster, preuve, dire, rater, bouton, formulaire, champ, coche, fenetre, sur, copier, transmettre, vide, telecharger, garde, lisible, onglets } from './bureau-base.js?v=7f23307c';
-import { colonnes, barres } from './bureau-graphes.js?v=7f23307c';
-import { site } from './bureau-site.js?v=7f23307c';
+import { $, e, s, euros, rond, tenir, jour, long, heure, iso, quand, appel, poster, preuve, dire, rater, bouton, formulaire, champ, coche, fenetre, sur, copier, transmettre, vide, telecharger, garde, lisible, onglets } from './bureau-base.js?v=77f21ce4';
+import { colonnes, barres } from './bureau-graphes.js?v=77f21ce4';
+import { site } from './bureau-site.js?v=77f21ce4';
 
 const app = $('#app'), logo = c => { const n = 'http://www.w3.org/2000/svg', x = document.createElementNS(n, 'svg'), u = document.createElementNS(n, 'use'); x.setAttribute('viewBox', '308 374 702 255'); x.setAttribute('class', c); x.setAttribute('role', 'img'); x.setAttribute('aria-label', 'FTR'); u.setAttribute('href', '#ftr'); x.append(u); return x; };
 const ECRANS = { accueil: ['Accueil', accueil], demandes: ['Demandes', demandes], devis: ['Devis', devis], dates: ['Dates', dates], site: ['Site', site], codes: ['Codes', codes], historique: ['Historique', historique], acces: ['Accès', acces] };
 const PAGES = { accueil: 'Accueil', mariages: 'Mariages', entreprises: 'Entreprises', clips: 'Clips et création', projets: 'Projets', devis: 'Demande de devis', mentions: 'Mentions légales', 404: 'Page introuvable' };
+for (const [k, n] of Object.entries({ en: 'Accueil', 'en-weddings': 'Mariages', 'en-business': 'Entreprises', 'en-music': 'Clips et création', 'en-projects': 'Projets', 'en-quote': 'Demande de devis', 'en-legal': 'Mentions légales' })) PAGES[k] = `${n}, en anglais`;
 let moi = null, ouvert = '';
 
 /* ===== Entrer ===== */

@@ -6,6 +6,7 @@ import { site } from './bureau-site.js';
 const app = $('#app'), logo = c => { const n = 'http://www.w3.org/2000/svg', x = document.createElementNS(n, 'svg'), u = document.createElementNS(n, 'use'); x.setAttribute('viewBox', '308 374 702 255'); x.setAttribute('class', c); x.setAttribute('role', 'img'); x.setAttribute('aria-label', 'FTR'); u.setAttribute('href', '#ftr'); x.append(u); return x; };
 const ECRANS = { accueil: ['Accueil', accueil], demandes: ['Demandes', demandes], devis: ['Devis', devis], dates: ['Dates', dates], site: ['Site', site], codes: ['Codes', codes], historique: ['Historique', historique], acces: ['Accès', acces] };
 const PAGES = { accueil: 'Accueil', mariages: 'Mariages', entreprises: 'Entreprises', clips: 'Clips et création', projets: 'Projets', devis: 'Demande de devis', mentions: 'Mentions légales', 404: 'Page introuvable' };
+for (const [k, n] of Object.entries({ en: 'Accueil', 'en-weddings': 'Mariages', 'en-business': 'Entreprises', 'en-music': 'Clips et création', 'en-projects': 'Projets', 'en-quote': 'Demande de devis', 'en-legal': 'Mentions légales' })) PAGES[k] = `${n}, en anglais`;
 let moi = null, ouvert = '';
 
 /* ===== Entrer ===== */

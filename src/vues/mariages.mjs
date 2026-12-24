@@ -2,7 +2,7 @@ import { UNIVERS, MAIL, tete, barre, pied, offres, ajouts, avis, devis, lettre, 
 import { rameau } from '../dessins.mjs';
 const S = '(min-width:900px) 50vw, 94vw';
 const moment = (c, t, ims, astre, id = '') => `<section class="moment ${c}"${id && ` id="${id}"`}><header><svg class="astre" viewBox="0 0 240 120" aria-hidden="true">${astre}</svg><h2><span class="plume">${t}</span></h2></header>
-  <div class="album">${ims.map(([n, a, p]) => `<figure>${img(n, a, S, { pos: p })}</figure>`).join('')}</div></section>`;
+  <div class="album">${ims.map(([n, a, p], i) => `<figure>${img(n, a, c === 'fete' && !i ? '(min-width:900px) 74vw, 94vw' : i ? S : '(min-width:900px) 58vw, 94vw', { pos: p })}</figure>`).join('')}</div></section>`;
 /* le soleil se lève, passe au plus haut, puis laisse la place à la lune */
 const rayons = (x, y, a, b, n, r0, r1) => Array.from({ length: n }, (_, i) => { const t = (a + (b - a) * i / (n - 1)) * Math.PI / 180, l = r1 - (i % 2) * 7; return `<path class="ray" style="--i:${i}" pathLength="1" d="M${(x + Math.cos(t) * r0).toFixed(1)} ${(y - Math.sin(t) * r0).toFixed(1)}L${(x + Math.cos(t) * l).toFixed(1)} ${(y - Math.sin(t) * l).toFixed(1)}"/>`; }).join('');
 const LEVER = `<path pathLength="1" d="M10 96H230"/><path pathLength="1" d="M86 96A34 34 0 0 1 154 96"/>${rayons(120, 96, 12, 168, 11, 46, 66)}`;

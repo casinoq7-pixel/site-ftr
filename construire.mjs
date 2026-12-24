@@ -5,7 +5,7 @@ const css = {}; for (const f of fs.readdirSync('src').filter(f => f.endsWith('.c
 /* chaque fichier porte l'empreinte de son contenu : une mise à jour s'affiche sans attendre le cache */
 /* les fichiers du bureau s'appellent entre eux : ils partagent une seule empreinte, pour ne jamais mélanger deux versions */
 const BUREAU = fs.readdirSync('src').filter(f => /^bureau.*\.js$/.test(f)), vb = createHash('sha1').update(BUREAU.map(f => fs.readFileSync('src/' + f, 'utf8')).join('')).digest('hex').slice(0, 8);
-const v = f => BUREAU.includes(f.slice(4)) ? vb : createHash('sha1').update(css[f.slice(4)] || fs.readFileSync(f)).digest('hex').slice(0, 8);
+const v = f => BUREAU.includes(f.slice(4)) ? vb : createHash('sha1').update(css[f.slice(4)] || pages[f.slice(4)] || fs.readFileSync(f)).digest('hex').slice(0, 8);
 for (const n of Object.keys(pages).filter(n => n.endsWith('.html'))) pages[n] = pages[n].replace(/(data-(?:src|p|g)=")(film\/[\w-]+\.mp4)|(src="|href=")((?!lenis)[\w-]+\.(?:js|css))|( |")(img\/[\w-]+\.webp)/g, (m, a, b, c, d, e, g) => `${a || c || e}${b || d || g}?v=${v('src/' + (b || d || g))}`);
 fs.rmSync('docs', { recursive: true, force: true }); fs.mkdirSync('docs');
 for (const [n, t] of Object.entries(pages)) fs.writeFileSync('docs/' + n, t);

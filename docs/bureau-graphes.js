@@ -1,5 +1,5 @@
 /* Les graphiques du bureau : une seule couleur, un seul axe, la valeur lue en survolant, au doigt ou aux flèches, et toujours un tableau. */
-import { e, s } from './bureau-base.js?v=7f23307c';
+import { e, s } from './bureau-base.js?v=77f21ce4';
 /* points : { nom, court, v, plus } */
 export function colonnes(titre, points, unite = 'visiteur') {
   const haut = Math.max(1, ...points.map(p => p.v)), pas = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 1e4, 2e4, 5e4, 1e5].find(x => haut / x <= 4) || Math.ceil(haut / 4), max = Math.max(pas, Math.ceil(haut / pas) * pas), total = points.reduce((a, p) => a + p.v, 0);

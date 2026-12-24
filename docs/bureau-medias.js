@@ -1,5 +1,5 @@
 /* Prépare les photos, logos et films dans le navigateur, puis les envoie. Rien n'est recadré ; la position GPS et les données de l'appareil sont retirées des images. */
-import { e, appel, lisible, rater } from './bureau-base.js?v=7f23307c';
+import { e, appel, lisible, rater } from './bureau-base.js?v=77f21ce4';
 const TAILLES = [800, 1600, 2880], LOGO = [600], MORCEAU = 8 * 1024 * 1024, ABC = 'abcdefghjkmnpqrstuvwxyz23456789';
 export const identifiant = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => ABC[b % ABC.length]).join('');
 async function deposer(nom, corps) {

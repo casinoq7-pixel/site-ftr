@@ -3,6 +3,7 @@ import { JOUR, json, corps, compter, texte, ligne, mailOk, reseauDe, bloquer, tr
 import { TYPES } from '../../src/config.mjs';
 import { lireCode } from './code.js';
 import { contenuDuSite } from '../page.js';
+import { gabarit, phrase } from '../../src/langue.mjs';
 const PAR_JOUR = 5;
 export async function POST({ request, env, db, url }) {
   const d = await corps(request), t = Date.now();
@@ -19,7 +20,7 @@ export async function POST({ request, env, db, url }) {
   const deja = await db.prepare('SELECT numero FROM demandes WHERE nom = ? AND texte = ? AND cree > ?').bind(nom, message, t - 600000).first();
   if (deja) return json({ numero: deja.numero });
   const choix = v => Array.isArray(v) ? v.slice(0, 6).map(x => ligne(x, 40)).filter(Boolean).join(', ') : '';
-  const plus = [['Invités', d.type === 'mariage' && ligne(d.invites, 40)], ['Moments', d.type === 'mariage' && choix(d.moments)], ['Diffusion', pour === 'entreprise' && choix(d.diffusion)], ['Besoin', choix(d.besoin)], ['Budget', ligne(d.budget)], ['Fonction', pour === 'entreprise' && ligne(d.fonction)]].filter(([, v]) => v);
+  const plus = [['Invités', d.type === 'mariage' && ligne(d.invites, 40)], ['Moments', d.type === 'mariage' && choix(d.moments)], ['Diffusion', pour === 'entreprise' && choix(d.diffusion)], ['Besoin', choix(d.besoin)], ['Budget', ligne(d.budget)], ['Fonction', pour === 'entreprise' && ligne(d.fonction)], ['Langue', d.langue === 'en' && 'Anglais']].filter(([, v]) => v);
   const c = d.code ? await lireCode(db, d.code) : null, code = c && !c.fini ? c.code : null, lieu = ligne(d.lieu), numero = `FTR-${alea(5)}`;
   await essai(db, 'demande', reseau);
   await db.prepare("INSERT INTO demandes (id, numero, pour, projet, nom, societe, email, tel, date, lieu, plus, texte, code, statut, reseau, cree) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'nouvelle', ?, ?)")
@@ -27,7 +28,10 @@ export async function POST({ request, env, db, url }) {
   await tracer(db, request, 'demande');
   await noter(db, 'demande', { qui: nom, detail: `${projet}, ${numero}`, reseau });
   const lignes = [`Projet : ${projet}`, date && `Date : ${new Date(date + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`, lieu && `Lieu : ${lieu}`, ...plus.map(([k, v]) => `${k} : ${v}`), message, code && `Code : ${code}`].filter(Boolean);
+  /* le client reçoit sa copie dans la langue de la page qu'il a remplie */
+  const l = d.langue === 'en' ? 'en' : 'fr', dit = (s, o) => gabarit(l, s, o), mot = v => l === 'en' ? v.split(', ').map(x => phrase(x) || x).join(', ') : v;
+  const copie = l === 'fr' ? lignes : [dit('Projet : {x}', { x: mot(projet) }), date && dit('Date : {x}', { x: new Date(date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) }), lieu && dit('Lieu : {x}', { x: lieu }), ...plus.filter(([k]) => k !== 'Langue').map(([k, v]) => dit(`${k} : {x}`, { x: ['Moments', 'Diffusion', 'Besoin'].includes(k) ? mot(v) : v })), message, code && dit('Code : {x}', { x: code })].filter(Boolean);
   if (env.MAIL_COPIE) await envoyer(env, { to: [env.MAIL_COPIE], ...(email && { reply_to: email }), subject: `Nouvelle demande : ${projet}, ${societe || nom}`, text: [nom, societe, email, tel, '', ...lignes].join('\n'), html: lettre(`${projet} : ${societe || nom}`, [[nom, email, tel].filter(Boolean).join(', '), ...lignes], ['Ouvrir le bureau', `${url.origin}/bureau.html#demandes`]) });
-  const mail = email ? await envoyer(env, { to: [email], reply_to: (await contenuDuSite(env)).infos.mail || env.MAIL_COPIE || undefined, subject: `Votre demande ${numero} est bien arrivée (FTR)`, text: ['Merci, votre demande est bien arrivée.', '', ...lignes].join('\n'), html: lettre('Votre demande est bien arrivée', [`Numéro ${numero}. On la lit et on vous répond avec un devis.`, ...lignes]) }) : false;
+  const mail = email ? await envoyer(env, { to: [email], reply_to: (await contenuDuSite(env)).infos.mail || env.MAIL_COPIE || undefined, subject: dit('Votre demande {n} est bien arrivée (FTR)', { n: numero }), text: [dit('Merci, votre demande est bien arrivée.'), '', ...copie].join('\n'), html: lettre(dit('Votre demande est bien arrivée'), [dit('Numéro {n}. On la lit et on vous répond avec un devis.', { n: numero }), ...copie]) }) : false;
   return json({ numero, mail });
 }

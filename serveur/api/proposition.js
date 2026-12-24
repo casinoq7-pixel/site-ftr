@@ -2,6 +2,7 @@
 import { json, corps, texte, ligne, reseauDe, estBloque, essais, essai, noter, tracer, envoyer, lettre, sessionDe } from '../commun.js';
 import { montants, etat, lien, euros } from '../devis.js';
 import { contenuDuSite } from '../page.js';
+import { gabarit } from '../../src/langue.mjs';
 const vue = async (env, d) => { const i = (await contenuDuSite(env)).infos; return { numero: d.numero, statut: etat(d), pour: d.pour, projet: d.projet, nom: d.nom, societe: d.societe, message: d.message, cree: d.cree, expire: d.expire, accepte: d.accepte, accepte_nom: d.accepte_nom, adresse: d.adresse, siret: d.siret, pct: d.pct, code: d.code, acompte: d.acompte, facture: d.facture, facture_lien: d.facture_lien, ...montants(d), emetteur: { raison: i.raison, statut: i.statut, adresse: i.adresse, siret: i.siret, tva: i.tva, mail: i.mail, tel: i.tel, conditions: i.conditions } }; };
 export async function POST({ request, env, db, url }) {
   const b = await corps(request), id = texte(b?.id, 40), t = Date.now(), reseau = await reseauDe(db, request);
@@ -28,6 +29,10 @@ export async function POST({ request, env, db, url }) {
   await noter(db, 'devis-accepte', { qui: x.nom, detail: `${x.numero}, ${euros(m.net)}`, reseau: await tracer(db, request, 'devis') });
   const l = [`Projet : ${x.projet}`, ...m.lignes.map(y => `${y.q} × ${y.t} : ${euros(y.q * y.p)}`), m.remise && `Remise : −${euros(m.remise)}`, `Total : ${euros(m.net)}`, x.acompte && `Acompte : ${euros(m.verser)}`].filter(Boolean);
   if (env.MAIL_COPIE) await envoyer(env, { to: [env.MAIL_COPIE], ...(x.email && { reply_to: x.email }), subject: `Devis accepté : ${x.numero}, ${x.nom}, ${euros(m.net)}`, text: l.join('\n'), html: lettre(`${x.nom} a accepté le devis ${x.numero}`, l, ['Ouvrir le bureau', `${url.origin}/bureau.html#devis`]) });
-  if (x.email) await envoyer(env, { to: [x.email], subject: `Devis ${x.numero} accepté, merci (FTR)`, text: l.join('\n'), html: lettre('Devis accepté, merci', l, ['Revoir le devis', lien(url.origin, x)]) });
+  if (x.email) {
+    x.langue = b.langue === 'en' ? 'en' : 'fr'; const dit = (s, o) => gabarit(x.langue, s, o), prix = c => euros(c, x.langue);
+    const c = [dit('Projet : {x}', { x: x.projet }), ...m.lignes.map(y => `${y.q} × ${y.t}${x.langue === 'en' ? ':' : ' :'} ${prix(y.q * y.p)}`), m.remise && dit('Remise : −{x}', { x: prix(m.remise) }), dit('Total : {x}', { x: prix(m.net) }), x.acompte && dit('Acompte : {x}', { x: prix(m.verser) })].filter(Boolean);
+    await envoyer(env, { to: [x.email], subject: dit('Devis {n} accepté, merci (FTR)', { n: x.numero }), text: c.join('\n'), html: lettre(dit('Devis accepté, merci'), c, [dit('Revoir le devis'), lien(url.origin, x)]) });
+  }
   return json(await vue(env, x));
 }

@@ -2,15 +2,18 @@
 (() => {
   const serveur = window.FTR?.serveur, dire = (ou, d) => fetch('api/' + ou, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify(d) });
   /* une visite : la page et le site d'où l'on vient, sans cookie */
-  if (serveur) { const page = location.pathname.replace(/^.*\/|\.html$/g, '').replace(/^index$/, '') || 'accueil'; let source = ''; try { const h = new URL(document.referrer).hostname; if (h !== location.hostname) source = h; } catch {} source = (new URLSearchParams(location.search).get('utm_source') || source).slice(0, 80); if (page !== 'proposition') dire('visite', { page, source }).catch(() => {}); }
+  if (serveur) { const page = location.pathname.replace(/^.*\/|\.html$/g, '').replace(/^index$/, '') || 'accueil'; let source = ''; try { const h = new URL(document.referrer).hostname; if (h !== location.hostname) source = h; } catch {} source = (new URLSearchParams(location.search).get('utm_source') || source).slice(0, 80); if (!/^(proposition|en-proposal)$/.test(page)) dire('visite', { page, source }).catch(() => {}); }
   const D = document, $ = i => D.getElementById(i), tous = s => [...D.querySelectorAll(s)];
   /* un ancien lien de parrainage (index.html?code=…) mène au devis, code déjà rempli */
   const recu = new URLSearchParams(location.search).get('code');
-  if (recu && !$('devis')) return location.replace('devis.html?code=' + encodeURIComponent(recu.slice(0, 40)));
+  if (recu && !$('devis')) return location.replace(T('devis.html') + '?code=' + encodeURIComponent(recu.slice(0, 40)));
+
+  /* ---- français, anglais : on retrouve la même page, avec le même devis ouvert ---- */
+  tous('[data-langue]').forEach(a => a.addEventListener('click', () => { a.search = location.search; if (/^(proposition|en-proposal)\.html$/.test(a.pathname.split('/').pop())) a.hash = location.hash; }));
 
   /* ---- presse-papiers ---- */
-  const copier = async (t, b, ok) => { const avant = b.dataset.t ||= b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = ok; } catch { b.textContent = 'Copie bloquée'; } setTimeout(() => { b.textContent = avant; }, 2500); };
-  tous('[data-copie]').forEach(b => b.addEventListener('click', () => copier(b.dataset.copie, b, 'Copié')));
+  const copier = async (t, b, ok) => { const avant = b.dataset.t ||= b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = ok; } catch { b.textContent = T('Copie bloquée'); } setTimeout(() => { b.textContent = avant; }, 2500); };
+  tous('[data-copie]').forEach(b => b.addEventListener('click', () => copier(b.dataset.copie, b, T('Copié'))));
 
   /* ---- menu et fiche contact : deux fenêtres, ouvertes sur place ---- */
   const fiche = $('fiche'), menu = $('menu');
@@ -28,21 +31,21 @@
   p.addEventListener('submit', async e => {
     e.preventDefault(); if (p.querySelector('button').disabled) return;
     const n = $('qui').value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 28).replace(/-$/, ''), ici = $('mon-code');
-    if (n.length < 2) { ici.textContent = 'Écrivez votre prénom et votre nom.'; $('partager').hidden = true; $('qui').focus(); return; }
+    if (n.length < 2) { ici.textContent = T('Écrivez votre prénom et votre nom.'); $('partager').hidden = true; $('qui').focus(); return; }
     code = 'AMI-' + n;
     /* le code est enregistré, pour que le parrain retrouve sa remise ; le même nom sur le même appareil garde son code */
     if (serveur) {
       let garde = {}; try { garde = JSON.parse(localStorage.getItem('ftr-code') || '{}'); } catch {}
       if (garde.n === n) code = garde.code;
       else { const b = p.querySelector('button'); b.disabled = true; let r = {}; try { r = await (await dire('code', { action: 'creer', nom: $('qui').value })).json(); } catch {} b.disabled = false;
-        if (!r.code) { ici.textContent = r.erreur === 'trop' ? 'Vous avez déjà créé plusieurs codes aujourd’hui.' : 'Le code n’a pas pu être créé. Réessayez dans un instant.'; $('partager').hidden = true; return; }
+        if (!r.code) { ici.textContent = r.erreur === 'trop' ? T('Vous avez déjà créé plusieurs codes aujourd’hui.') : T('Le code n’a pas pu être créé. Réessayez dans un instant.'); $('partager').hidden = true; return; }
         code = r.code; try { localStorage.setItem('ftr-code', JSON.stringify({ n, code })); } catch {} }
     }
-    ici.textContent = 'Votre code :'; const b = D.createElement('b'); b.textContent = code; ici.append(b); $('carte-code').textContent = code; dispatchEvent(new CustomEvent('code-cree')); $('partager').hidden = false;
+    ici.textContent = T('Votre code :'); const b = D.createElement('b'); b.textContent = code; ici.append(b); $('carte-code').textContent = code; dispatchEvent(new CustomEvent('code-cree')); $('partager').hidden = false;
   });
   $('partager').addEventListener('click', async e => {
-    const b = e.currentTarget, url = new URL('devis.html?code=' + code, location.href).href, text = `−${remise} % sur ton premier film ou shooting avec FTR, avec mon code ${code}`;
+    const b = e.currentTarget, url = new URL(T('devis.html') + '?code=' + code, location.href).href, text = T('−{n} % sur ton premier film ou shooting avec FTR, avec mon code {code}', { n: remise, code });
     if (navigator.share) { try { await navigator.share({ text, url }); return; } catch (x) { if (x.name === 'AbortError') return; } }
-    copier(`${text} : ${url}`, b, 'Lien copié');
+    copier(T('{a} : {b}', { a: text, b: url }), b, T('Lien copié'));
   });
 })();

@@ -1,7 +1,8 @@
 /* Le bureau (bureau.html) : tout ce que fait une personne connectée. Chaque changement est noté dans l'historique avec son nom. */
 import { JOUR, SESSION, json, corps, compter, lister, texte, ligne, mailOk, cleNom, empreinte, bloquer, noter, sessionDe, mailsPrets, envoyer, lettre, alea, jourParis, essais, essai, MIN } from '../commun.js';
 import { REGLAGES, STOCK, MORCEAU, lireContenu, fichiers } from '../contenu.js';
-import { montants, etat, lien, euros } from '../devis.js';
+import { montants, etat, lien, euros, LANGUE } from '../devis.js';
+import { gabarit } from '../../src/langue.mjs';
 import { oublier } from '../page.js';
 import { poserMotDePasse, bonMotDePasse } from './acces.js';
 import { propre, lireCode } from './code.js';
@@ -63,7 +64,7 @@ const ACTIONS = {
   },
 
   /* ----- Devis ----- */
-  devis: async ({ db, site }) => ({ devis: (await lister(db, 'SELECT * FROM devis ORDER BY cree DESC LIMIT 500')).map(x => ({ ...x, ...montants(x), statut: etat(x), lien: lien(site, x) })) }),
+  devis: async ({ db, site }) => ({ devis: (await lister(db, `SELECT *, ${LANGUE} FROM devis ORDER BY cree DESC LIMIT 500`)).map(x => ({ ...x, ...montants(x), statut: etat(x), lien: lien(site, x) })) }),
   async 'creer-devis'({ db, env, d, t, site, dire, moi }) {
     const lignes = (Array.isArray(d.lignes) ? d.lignes : []).slice(0, 40).map(l => ({ t: texte(l?.t, 300), q: Number(l?.q), p: Math.round(Number(l?.p) * 100) })).filter(l => l.t);
     const nom = ligne(d.nom), projet = ligne(d.projet, 160), email = texte(d.email, 200).toLowerCase(), acompte = Number(d.acompte), jrs = Number(d.valable) || 30;
@@ -75,7 +76,8 @@ const ACTIONS = {
       .bind(x.id, numero, texte(d.demande, 40) || null, d.pour === 'entreprise' ? 'entreprise' : 'particulier', nom, ligne(d.societe) || null, email || null, projet, JSON.stringify(lignes), texte(d.message, 3000) || null, pct, code, acompte, moi.nom, t, t + jrs * JOUR).run();
     if (d.demande) await db.prepare("UPDATE demandes SET statut = 'devis envoyé' WHERE id = ?").bind(texte(d.demande, 40)).run();
     await dire('devis-envoye', { qui: nom, detail: `${numero}, ${projet}` });
-    const mail = email && await envoyer(env, { to: [email], subject: `Votre devis ${numero} (FTR)`, text: `Votre devis est prêt : ${projet}\n${lien(site, x)}`, html: lettre('Votre devis est prêt', [projet, `Devis ${numero}, valable ${jrs} jours. Le détail et le prix sont sur la page, et vous pouvez l’accepter en ligne.`], ['Ouvrir le devis', lien(site, x)]) });
+    x.langue = (await db.prepare(`SELECT ${LANGUE} FROM devis WHERE id = ?`).bind(x.id).first()).langue; const dit = (s, o) => gabarit(x.langue, s, o);
+    const mail = email && await envoyer(env, { to: [email], subject: dit('Votre devis {n} (FTR)', { n: numero }), text: `${dit('Votre devis est prêt : {x}', { x: projet })}\n${lien(site, x)}`, html: lettre(dit('Votre devis est prêt'), [projet, dit('Devis {n}, valable {j} jours. Le détail et le prix sont sur la page, et vous pouvez l’accepter en ligne.', { n: numero, j: jrs })], [dit('Ouvrir le devis'), lien(site, x)]) });
     return { numero, lien: lien(site, x), mail: !!mail };
   },
   async 'annuler-devis'({ db, d, dire }) { const x = await db.prepare("UPDATE devis SET statut = 'annulé' WHERE id = ? AND statut = 'envoyé' RETURNING *").bind(texte(d.id, 40)).first(); if (!x) return { erreur: 'invalide' }; await dire('commande', { qui: x.nom, detail: `devis ${x.numero} annulé` }); },

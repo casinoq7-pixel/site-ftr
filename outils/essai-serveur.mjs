@@ -11,7 +11,7 @@ const page = async (p, h = {}) => { const r = await fetch(U + p, { headers: h, s
 const preuve = x => createHash('sha256').update(x).digest('hex'), id12 = () => randomBytes(12).toString('hex').slice(0, 12);
 
 /* pages */
-for (const p of ['/', '/index.html', '/mariages.html', '/entreprises.html', '/clips.html', '/projets.html', '/devis.html', '/mentions.html', '/proposition.html', '/bureau.html', '/style.css', '/iamfastoner.vcf']) { const r = await page(p); ok(`page ${p}`, r.s === 200, r.s); }
+for (const p of ['/', '/index.html', '/mariages.html', '/entreprises.html', '/clips.html', '/projets.html', '/devis.html', '/mentions.html', '/proposition.html', '/bureau.html', '/en.html', '/en-weddings.html', '/en-business.html', '/en-music.html', '/en-projects.html', '/en-quote.html', '/en-legal.html', '/en-proposal.html', '/en.js', '/style.css', '/iamfastoner.vcf']) { const r = await page(p); ok(`page ${p}`, r.s === 200, r.s); }
 for (const p of ['/nexiste', '/a/b/c', '/media/x', '/api/nexiste', '/nexiste.html']) ok(`404 ${p}`, (await page(p)).s === 404, (await page(p)).s);
 ok('bureau jamais référencé', (await page('/bureau.html')).h.get('x-robots-tag')?.includes('noindex'));
 /* entrer */
@@ -40,6 +40,13 @@ for (const [n, x] of Object.entries({ 'sans nom': { nom: '' }, 'sans contact': {
 for (const x of ['null', '[]', '"x"', '{', '{"pour":{"toString":1},"nom":{"toString":1}}', '']) ok(`corps piégé ${x}`, (await poste('demande', 0, { brut: x, i: 6 })).s === 400);
 const L = (await b({ action: 'demandes' })).d.demandes, x = L.find(y => y.numero === R.d.numero); ok('demande dans le bureau', x?.code === 'FTR10' && x.lieu === 'Meaux' && x.date === '2027-06-12' && x.plus.length === 3 && x.ip === ip(5), x);
 ok('robot pris au piège', (await poste('demande', { ...D, site: 'x' }, { i: 7 })).d.numero === 'FTR-00000' && (await poste('demande', D, { i: 7 })).s === 403);
+/* en anglais : la demande, la langue dans le bureau, le lien du devis, les phrases du serveur */
+{ const N = await poste('demande', { ...D, langue: 'en', nom: `English ${tag}`, texte: `Hello ${tag}` }, { i: 15 }), y = (await b({ action: 'demandes' })).d.demandes.find(z => z.numero === N.d.numero);
+  ok('demande anglaise marquée', y?.plus.some(([k, v]) => k === 'Langue' && v === 'Anglais') && y.projet === 'Mariage', N.d);
+  const q = await b({ action: 'creer-devis', demande: y?.id, pour: 'particulier', nom: y?.nom, email: D.mail, projet: 'Wedding film', acompte: 0, lignes: [{ t: 'Shooting day', q: 1, p: 100 }] }); ok('lien du devis en anglais', /\/en-proposal\.html#/.test(q.d.lien), q.d);
+  ok('et dans la liste', /\/en-proposal\.html#/.test((await b({ action: 'devis' })).d.devis.find(z => z.numero === q.d.numero)?.lien));
+  const F = await fetch(U + '/en?x=1', { redirect: 'manual' }); ok('/en mène à l’accueil anglais', F.status === 301 && F.headers.get('location').endsWith('/en.html?x=1'), F.headers.get('location'));
+  const m = (await page('/en-legal.html')).t, p = await page('/en-proposal.html'); ok('vie privée en anglais', m.includes('When you ask for a quote') && !m.includes('Quand vous'), m.length); ok('devis anglais jamais référencé', p.h.get('x-robots-tag')?.includes('noindex')); }
 /* codes */
 const S = await poste('code', { action: 'creer', nom: `Lea ${tag}` }, { i: 8 }); ok('parrain créé', S.d.code === `AMI-LEA-${tag.toUpperCase()}`, S.d); ok('second du même nom', (await poste('code', { action: 'creer', nom: `Lea ${tag}` }, { i: 8 })).d.code === `${S.d.code}-2`);
 ok('code vérifié', (await poste('code', { action: 'verifier', code: 'ftr 10' })).d.pct === 10); ok('code inconnu', (await poste('code', { action: 'verifier', code: 'ZZZ99' })).d.erreur === 'inconnu');

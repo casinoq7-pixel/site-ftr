@@ -9,9 +9,10 @@ import * as visite from './api/visite.js';
 import { json, preparer } from './commun.js';
 import { contenuDuSite, habiller } from './page.js';
 import { media } from './media.js';
+import { FR } from '../src/langue.mjs';
 
 const API = new Map(Object.entries({ acces, bureau, code, demande, fichier, proposition, visite }));
-const PRIVEES = new Set(['bureau', 'proposition']);
+const PRIVEES = new Set(['bureau', 'proposition', 'en-proposal']);
 const PAGE = { index: 'accueil', mariages: 'f', entreprises: 't', clips: 'r' };
 const SURETE = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN', 'Strict-Transport-Security': 'max-age=31536000' };
 
@@ -22,7 +23,7 @@ async function servirPage(request, env, url) {
   if (PRIVEES.has(nom)) { tetes.set('Cache-Control', 'no-store'); tetes.set('X-Robots-Tag', 'noindex, nofollow'); tetes.set('Referrer-Policy', 'no-referrer'); }
   if (nom === 'bureau') { tetes.set('Content-Security-Policy', "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'"); return new Response(r.body, { headers: tetes }); }
   const p = await r.text();
-  try { return new Response(habiller(p, await contenuDuSite(env), { page: PAGE[nom] || nom }), { headers: tetes }); }
+  try { return new Response(habiller(p, await contenuDuSite(env), { page: PAGE[FR[nom] || nom] || FR[nom] || nom, langue: FR[nom] ? 'en' : 'fr' }), { headers: tetes }); }
   catch (e) { console.error(e.stack || e); return new Response(p, { headers: tetes }); }
 }
 
@@ -41,6 +42,7 @@ export default {
         await preparer(env.DB);
         return await f({ request, env, db: env.DB, url });
       }
+      if (dossier === 'en' && nom === undefined) return Response.redirect(new URL('/en.html' + url.search, url), 301);
       return await servirPage(request, env, url);
     } catch (e) { console.error(e.stack || e); return json({ erreur: 'panne' }, 500); }
   },
