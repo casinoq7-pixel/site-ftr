@@ -8,13 +8,11 @@ const trait = ([f, x, y, w, r, c, e]) => `<span class="pose" style="--x:${x}%;--
 const bombe = ([x, y, w, c]) => `<span class="pose bombe" style="--x:${x}%;--y:${y}%;--w:${w}%;color:var(--${c})"></span>`;
 const fresque = (id, t, p, c, m, o) => `<section class="fresque" id="${id}" style="--accent:var(--${o.c})"><div class="toile" style="--h:${o.h}">${(o.bombes || []).map(bombe).join('')}
   <header style="--x:${o.x}%;--y:${o.y}%;--w:${o.w}%"><h2 class="tag"><span>${t}</span></h2><p>${p}</p>${lien(c, m)}</header>${o.t.map(tirage).join('')}${o.d.map(trait).join('')}</div></section>`;
-/* Roulera : pas d'image du clip (elles sont à la production), une affiche dessinée maison et la vidéo officielle qui s'ouvre sur place */
-const roulera = `<section class="fresque" id="roulera" style="--accent:var(--rouge)"><div class="toile" style="--h:55">${[[24, -13, 36, 'violet'], [62, 46, 34, 'rouge']].map(bombe).join('')}
-  <header style="--x:65%;--y:3%;--w:35%"><h2 class="tag"><span>Roulera</span></h2><p>Le clip officiel de Keurta : un garage, des lasers et une belle sportive.</p>${youtube(ROULERA.video, 'Keurta, Roulera', 'voir', 'Voir le clip')}</header>
-  <figure class="tirage t-s" style="--x:0%;--y:3%;--w:61%;--r:-1.6deg">${youtube(ROULERA.video, 'Keurta, Roulera', 'papier lire', img('roulera-dessin', 'Dessin d’une voiture sous des lasers', '(min-width:900px) 61vw, 86vw') + '<span class="jouer"><span class="cache">Lire le clip Roulera</span></span>')}<i class="scotch"></i><i class="scotch"></i></figure>
-  <blockquote class="coupure" style="--x:67%;--y:52%;--w:29%;--r:2.4deg"><div style="clip-path:${dechire(41)}"><p>« le talentueux IamFastoner »</p><footer><a href="${ROULERA.article}" target="_blank" rel="noopener">UrbanTrackz, mai 2024</a></footer></div></blockquote>
-  <p class="generique" style="--x:3%;--y:80%;--w:56%"><span>Réalisation : Iamfastoner</span> <span>Production : Macadam Lords Music</span> <span>Lasers : Lightdiction</span></p>
-  ${trait(['fleche', 57, 40, 8, 176, 'n', 11])}${trait(['rayons', 93, 47, 6, 20, 'rouge', 12])}</div></section>`;
+/* Roulera : aucune image pour l'instant (celles du clip sont à la production) ; la vidéo officielle s'ouvre sur place */
+const roulera = `<section class="fresque" id="roulera" style="--accent:var(--rouge)"><div class="toile" style="--h:33">${[[70, 2, 30, 'violet'], [33, 38, 22, 'rouge']].map(bombe).join('')}
+  <header style="--x:0%;--y:4%;--w:52%"><h2 class="tag"><span>Roulera</span></h2><p>Le clip officiel de Keurta : un garage, des lasers et une belle sportive.</p>${youtube(ROULERA.video, 'Keurta, Roulera', 'lire', '<i></i>Voir le clip')}</header>
+  <blockquote class="coupure" style="--x:56%;--y:10%;--w:42%;--r:2deg"><div style="clip-path:${dechire(41)}"><p>« le talentueux IamFastoner »</p><footer><a href="${ROULERA.article}" target="_blank" rel="noopener">UrbanTrackz, mai 2024</a></footer></div></blockquote>
+  <p class="generique" style="--x:58%;--y:80%;--w:42%"><span>Réalisation : Iamfastoner</span> <span>Production : Macadam Lords Music</span> <span>Lasers : Lightdiction</span></p></div></section>`;
 const u = UNIVERS.r;
 export default () => tete('Clips musicaux et création, FTR', 'Clips, danse, portraits et visuels de sortie par Iamfastoner.', 'clips') + `<body class="u-r">` + barre('r') +
   `<section class="hero"><div class="h-photo" style="view-transition-name:photo-r">${img('dashit-016', 'Un visage qui crie, la main tendue vers l’objectif', '100vw', { vite: 1, pos: '60% 40%' })}${film('clips')}${pause}</div>

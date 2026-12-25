@@ -6,7 +6,6 @@ export const PROJETS = [
   { id: 'dashit', u: 'r', t: 'Da Shit', p: 'Création écrite par Shanaya Ndombe.', i: 'dashit-016', a: 'Un visage qui crie, la main tendue vers l’objectif', f: 'clips' },
   { id: 'ifma', u: 't', t: 'Championnat d’Europe IFMA', p: 'Les boxeurs dans Paris.', i: 'ifma-040', a: 'Deux boxeurs devant la tour Eiffel', f: 'ifma' },
   { id: 'triste', u: 'r', t: 'Triste mélodie', p: 'Clip et visuels du duo F2F.', i: 'f2f-03', a: 'La pochette du single dans son boîtier' },
-  { id: 'roulera', u: 'r', t: 'Roulera', p: 'Le clip officiel de Keurta.', i: 'roulera-dessin', a: 'Dessin d’une voiture sous des lasers' },
   { id: 'mwc', u: 't', t: 'Meaux World Cup', p: 'Le teaser officiel du tournoi.', i: 'mwc-128', a: 'Le titre Meaux World Cup au-dessus de la ville', f: 'mwc' },
   { id: 'dymak', u: 'r', t: 'Dymak', p: 'Danse sur les toits.', i: 'dymak-01', a: 'Un danseur saute sur un toit, de nuit' },
   { id: 'tek', u: 't', t: 'Tek Fight', p: 'Momotek, du tapis à la victoire.', i: 'tek-084', a: 'Un boxeur place un coup sur le ring', f: 'tek' },

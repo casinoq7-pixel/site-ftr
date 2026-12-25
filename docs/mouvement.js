@@ -83,7 +83,7 @@
   }
 
   /* ---- images en grand ---- */
-  const images = tous('.album img,.petites img,.tirage img:not(a img)');
+  const images = tous('.album img,.petites img,.tirage img');
   if (images.length && window.HTMLDialogElement) {
     const d = D.createElement('dialog'); d.className = 'ecran'; d.setAttribute('aria-label', T('Image en grand'));
     d.innerHTML = '<figure><img alt=""></figure><div><button type="button" data-v="-1" aria-label="' + T('Image précédente') + '">←</button><p aria-live="polite"></p><button type="button" data-v="1" aria-label="' + T('Image suivante') + '">→</button><button type="button" data-v="0">' + T('Fermer') + '</button></div>';
