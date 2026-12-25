@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { LOGO, FINI, LIGNE, DEPART, ARRIVEE, BOITE } from './lettres.mjs';
 import { bandeLogos, echapper } from './partage.mjs';
-import { MAIL, INSTA, MARCHISIO, REMISE, PROMOS, CLIENTS, TYPES, DEMO, ADRESSE } from './config.mjs';
+import { MAIL, INSTA, MARCHISIO, ROULERA, REMISE, PROMOS, CLIENTS, TYPES, DEMO, ADRESSE } from './config.mjs';
 const IMG = JSON.parse(fs.readFileSync('src/images.json'));
 const TRACES = JSON.parse(fs.readFileSync('outils/logo-traces.json')).map(p => p.d); // sert au nom « iamfastoner »
 export const K = ['f', 't', 'r'];
@@ -18,6 +18,8 @@ export const img = (n, alt, sizes, o = {}) => { const i = IMG[n]; if (!i) throw 
 export const film = (n, o = '') => `<video class="mv" data-src="film/${n}.mp4" data-p="film/${n}-m.mp4"${fs.existsSync(`src/film/${n}-g.mp4`) ? ` data-g="film/${n}-g.mp4"` : ''} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"${o}></video>`;
 export const pause = '<button type="button" class="pause" aria-label="Mettre les vidéos en pause" aria-pressed="false"></button>';
 export const lien = (c, t) => `<a class="voir" href="https://www.instagram.com/p/${c}/" target="_blank" rel="noopener">${t}</a>`;
+/* une vidéo YouTube : elle s'ouvre dans le lecteur du site (cine.js), rien ne se charge chez YouTube avant l'appui */
+export const youtube = (id, titre, classe, dedans) => `<a class="${classe}" href="https://www.youtube.com/watch?v=${id}" data-youtube="${id}" data-titre="${titre}" target="_blank" rel="noopener">${dedans}</a>`;
 export const devis = (pour, type) => { const p = [pour && 'pour=' + pour, type && 'type=' + type].filter(Boolean); return 'devis.html' + (p.length ? '?' + p.join('&amp;') : ''); };
 export const marchisio = MARCHISIO ? `<a href="${MARCHISIO}" target="_blank" rel="noopener">Mr Marchisio</a>` : '<span>Mr Marchisio</span>';
 
@@ -75,4 +77,4 @@ export const pied = (u, js = []) => `<footer>${UNIVERS[u] ? `<nav class="autres"
   <div class="final">${logo()}</div><div class="bas">${nom('nom')}<p>Films et photos. Meaux, France.</p><p><a href="mailto:${MAIL}" data-contact>Contact</a><a href="devis.html">Demander un devis</a><a href="projets.html">Tous les projets</a><a href="index.html#remise">Codes et parrainage</a><a href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener">Instagram</a><a href="mentions.html">Mentions légales</a><!--langue--></p></div></footer>${fiche}${[...js, 'site.js', 'lenis.min.js', 'mouvement.js', 'effets.js', 'cine.js'].map(f => `<script src="${f}" defer></script>`).join('')}</body></html>`;
 /* ce que le bureau ajoute dans une page d'univers : ses derniers projets, puis les avis */
 export const ajouts = '<!--nouveaux-->', avis = '<!--avis-->';
-export { echapper, MAIL, INSTA, REMISE, PROMOS, CLIENTS, TYPES, LOGO };
+export { echapper, ROULERA, MAIL, INSTA, REMISE, PROMOS, CLIENTS, TYPES, LOGO };

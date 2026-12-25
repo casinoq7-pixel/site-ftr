@@ -3,6 +3,8 @@ export const MAIL = 'iamFastonerpro@gmail.com';
 export const INSTA = 'iamfastoner';
 /* Le site de Mr Marchisio : collez l'adresse entre les guillemets, son nom devient cliquable */
 export const MARCHISIO = '';
+/* Le clip « Roulera » de Keurta : la vidéo officielle sur YouTube et l'article qui en parle */
+export const ROULERA = { video: 'Iw5Y3aRLdL4', article: 'https://urbantrackz.fr/news/clip/keurta-roulera-1/' };
 /* Remise en %, la même pour le code promo et le parrainage */
 export const REMISE = 10;
 /* Codes promo acceptés */

@@ -2,6 +2,7 @@
 
 - Changer le mail, la remise, les codes promo, les clients, l'adresse du site de Mr Marchisio (`MARCHISIO`) : `src/config.mjs`
 - Ajouter un logo client : déposer le fichier avec les autres, puis une ligne dans `CLIENTS` (`src/config.mjs`). Il rejoint tout seul la bande qui défile.
+- Clip « Roulera » : vidéo YouTube et article dans `ROULERA` (`src/config.mjs`), affiche dessinée par `node outils/dessin-roulera.mjs` (aucune image du clip : elles sont à la production). Autre vidéo YouTube : `youtube()` dans `src/commun.mjs`, elle s'ouvre dans le lecteur du site
 - Changer les textes : un fichier par page dans `src/vues/`. Ce qui est commun (barre, menu, fiche contact, bas de page) : `src/commun.mjs`
 - Version anglaise : `src/langue.mjs`. Les pages `en-….html` se fabriquent toutes seules à partir des françaises. Si une phrase française change, la fabrication s'arrête et dit quelle traduction manque.
 - Styles : `src/style.css` (commun), `src/mariages.css`, `src/clips.css`, `src/devis.css`

@@ -19,6 +19,7 @@ export const PRIVE = `<h2>Vos informations</h2>
 <h3>Quand vous demandez un devis</h3><p>On garde ce que vous écrivez dans le formulaire, pour vous répondre et préparer le projet. Une demande est effacée au bout de trois ans.</p>
 <h3>Quand vous visitez le site</h3><p>On compte les visites : la page, le pays, le type d’appareil et le site d’où vous venez. Pas de cookie, pas d’adresse IP gardée avec ces chiffres, et personne n’est suivi d’un jour à l’autre. Ils sont effacés au bout de treize mois.</p>
 <h3>Pour protéger le site</h3><p>Quand une demande est envoyée, qu’un devis est ouvert ou qu’un code est créé, l’adresse IP est gardée trente jours, puis effacée.</p>
+<h3>Quand vous lancez une vidéo YouTube</h3><p>Rien ne part chez YouTube avant votre clic. Ensuite, le lecteur vient de YouTube, qui applique ses propres règles.</p>
 <h3>Dans votre navigateur</h3><p>Le brouillon du devis et votre code de parrainage restent sur votre appareil.</p>
 <h3>Vos droits</h3><p>Vous pouvez demander à voir, corriger ou effacer vos informations en nous écrivant. Personne d’autre n’y a accès et rien n’est vendu. En cas de désaccord, vous pouvez saisir la CNIL.</p>`;
 export const HEBERGEUR = 'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis';
