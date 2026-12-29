@@ -53,17 +53,17 @@
 
   /* ---- apparitions ---- */
   if (vif) {
-    const u = D.body.className, bas = innerHeight * .92, vus = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; vus.unobserve(e.target); e.target.classList.add('in'); setTimeout(() => e.target.classList.remove(...cl, 'in'), 2600); }), { rootMargin: '0px 0px -8% 0px' });
-    const cl = ['r-3', 'r-f', 'r-r', 'r-l', 'r-b'];
+    const bas = innerHeight * .92, vus = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; vus.unobserve(e.target); e.target.classList.add('in'); setTimeout(() => e.target.classList.remove(...cl, 'in'), 2600); }), { rootMargin: '0px 0px -8% 0px' });
+    const cl = ['r-3', 'r-f', 'r-l', 'r-b'];
     const poser = (sel, c) => tous(sel).forEach(e => { const r = e.getBoundingClientRect(); if (r.top < bas) return; e.style.setProperty('--i', [...e.parentNode.children].indexOf(e) % 5); e.classList.add(c); vus.observe(e); });
     /* titres : chaque mot sort de sa ligne */
-    tous('main h2:not(.etape h2),.confiance h2,.index h2,.index h3,.choix h2,.etapes h2,.etapes h3,.remise h2,.faq h2,.offres h3,.appel h2,.h-mots h1,.tous h1,.jour h2').filter(t => !t.closest('.u-r,.textes,.offre,.merci')).forEach(t => {
+    tous('main h2:not(.etape h2),.confiance h2,.index h2,.index h3,.choix h2,.etapes h2,.etapes h3,.remise h2,.faq h2,.offres h3,.appel h2,.h-mots h1,.tous h1,.jour h2').filter(t => !t.closest('.textes,.offre,.merci')).forEach(t => {
       const m = t.textContent.split(/ /); t.textContent = ''; m.forEach((x, i) => { if (i) t.append(' '); const a = D.createElement('span'), b = D.createElement('span'); a.className = 'mo'; b.textContent = x; b.style.setProperty('--i', i); a.append(b); t.append(a); });
       const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); t.classList.add('dit-in'); } }, { rootMargin: '0px 0px -6% 0px' }); o.observe(t); });
-    poser(u === 'u-r' ? '.etapes li' : '.etapes li,.offres li,.faq details,.index a', 'r-b');
+    poser('.etapes li,.offres li,.faq details,.index a,.p-mots dl div', 'r-b');
     const fin = D.querySelector('.final'); if (fin) new IntersectionObserver(e => fin.classList.toggle('in', e[0].isIntersecting), { threshold: .45 }).observe(fin);
-    poser('.projet>figure,.petites img,.vue', 'r-3');
-    poser('.album figure', 'r-f'); poser('.tirage,.u-r .offres li', 'r-r');
+    poser('.petites img,.s-photos img,.vue', 'r-3');
+    poser('.album figure,.projet .une figure', 'r-f');
     const n = D.querySelector('[data-compte]');
     if (n) new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); const fin = +n.dataset.compte, t0 = performance.now(); const pas = t => { const k = Math.min(1, (t - t0) / 900); n.textContent = Math.round(fin * k); if (k < 1) requestAnimationFrame(pas); }; requestAnimationFrame(pas); }, { threshold: .5 }).observe(n);
   }
@@ -83,7 +83,7 @@
   }
 
   /* ---- images en grand ---- */
-  const images = tous('.album img,.petites img,.tirage img');
+  const images = tous('.album img,.petites img,.s-photos img');
   if (images.length && window.HTMLDialogElement) {
     const d = D.createElement('dialog'); d.className = 'ecran'; d.setAttribute('aria-label', T('Image en grand'));
     d.innerHTML = '<figure><img alt=""></figure><div><button type="button" data-v="-1" aria-label="' + T('Image précédente') + '">←</button><p aria-live="polite"></p><button type="button" data-v="1" aria-label="' + T('Image suivante') + '">→</button><button type="button" data-v="0">' + T('Fermer') + '</button></div>';

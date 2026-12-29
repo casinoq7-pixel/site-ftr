@@ -20,13 +20,13 @@
       let vt = 0; taches.push(ms => { if (!vue) return; if (!pris) { cy = Math.sin(ms / 1500) * 11; cx = Math.cos(ms / 1900) * 7; } rx += (cx - rx) * .09; ry += (cy - ry) * .09; entree += -entree * .055; vt += (tour - vt) * .1; const g = tour; tour = vt; poser(); tour = g; });
     }
   }
-  /* ---- accueil : la barre est posée sur les photos, puis devient noire ---- */
+  /* ---- accueil : la barre est posée sur les photos, puis devient blanche ---- */
   if (D.body.matches('.accueil')) { const b = D.getElementById('barre'), f = () => b.classList.toggle('pleine', scrollY > innerHeight * .55); addEventListener('scroll', f, { passive: true }); f(); }
   if (!vif) return;
 
   /* ---- défilement souple à la souris ; au doigt, le téléphone fait déjà mieux ---- */
   let lenis = null;
-  if (souris && window.Lenis) { lenis = new Lenis({ lerp: .11, anchors: { offset: -60 * U() } }); taches.push(t => lenis.raf(t)); window.lenisFTR = lenis; }
+  if (souris && window.Lenis) { lenis = new Lenis({ lerp: .11, anchors: { offset: -(innerWidth < 1000 ? 68 : 88) * U() } }); taches.push(t => lenis.raf(t)); window.lenisFTR = lenis; }
 
   /* ---- barre du haut : elle s'efface en descendant, revient en montant ---- */
   const barre = D.querySelector('.barre'); let y0 = scrollY, vitesse = 0;
@@ -39,7 +39,7 @@
   /* ---- pellicule : deux rangées qui se croisent et s'emballent avec le défilement ---- */
   const pel = D.querySelector('.pellicule');
   if (pel) { const rs = tous('.rang>div', pel); let p = 0, vu = false; new IntersectionObserver(e => { vu = e[0].isIntersecting; }).observe(pel);
-    taches.push(() => { if (!vu || H.classList.contains('stop')) return; p += .7 + Math.min(26, Math.abs(vitesse) * .55); rs.forEach((r, i) => { const m = r.scrollWidth / 2, x = p % m; r.style.transform = `translate3d(${i ? x - m : -x}px,0,0) skewX(${Math.max(-9, Math.min(9, vitesse * .28)).toFixed(2)}deg)`; }); }); }
+    taches.push(() => { if (!vu || H.classList.contains('stop')) return; p += .7 + Math.min(26, Math.abs(vitesse) * .55); rs.forEach((r, i) => { const m = r.scrollWidth / 2, x = p % m; r.style.transform = `translate3d(${i ? x - m : -x}px,0,0) skewX(${Math.max(-3, Math.min(3, vitesse * .1)).toFixed(2)}deg)`; }); }); }
 
   if (souris) {
     /* ---- viseur : les quatre coins d'un autofocus se posent sur ce qu'on peut ouvrir ---- */

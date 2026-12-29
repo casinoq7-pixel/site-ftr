@@ -11,7 +11,7 @@ fs.rmSync('docs', { recursive: true, force: true }); fs.mkdirSync('docs');
 for (const [n, t] of Object.entries(pages)) fs.writeFileSync('docs/' + n, t);
 const utiles = new Set(Object.values(pages).join('').match(/img\/[\w-]+\.webp/g));
 fs.mkdirSync('docs/img'); for (const f of utiles) fs.copyFileSync('src/' + f, 'docs/' + f);
-fs.cpSync('src/film', 'docs/film', { recursive: true }); fs.cpSync('src/logos', 'docs/logos', { recursive: true }); fs.copyFileSync('node_modules/lenis/dist/lenis.min.js', 'docs/lenis.min.js'); fs.cpSync('src/fonts', 'docs/fonts', { recursive: true }); fs.cpSync('src/peinture', 'docs/peinture', { recursive: true });
+fs.cpSync('src/film', 'docs/film', { recursive: true }); fs.cpSync('src/logos', 'docs/logos', { recursive: true }); fs.copyFileSync('node_modules/lenis/dist/lenis.min.js', 'docs/lenis.min.js'); fs.cpSync('src/fonts', 'docs/fonts', { recursive: true });
 for (const f in css) fs.writeFileSync('docs/' + f, css[f]);
 for (const f of fs.readdirSync('src').filter(f => f.endsWith('.js') || f === 'og.jpg')) fs.copyFileSync('src/' + f, 'docs/' + f);
 for (const f of BUREAU) fs.writeFileSync('docs/' + f, fs.readFileSync('src/' + f, 'utf8').replace(/(from '\.\/bureau-\w+\.js)'/g, `$1?v=${vb}'`));

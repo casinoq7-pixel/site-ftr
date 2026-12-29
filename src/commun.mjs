@@ -34,19 +34,34 @@ export const UNIVERS = {
 
 export const tete = (titre, desc, css = '') => `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>${titre}</title>
-<meta name="description" content="${desc}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000">${DEMO ? '<meta name="robots" content="noindex">' : ''}
+<meta name="description" content="${desc}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">${DEMO ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:title" content="${titre}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${ADRESSE}og.jpg">
 <!--versions--><link rel="icon" href="favicon.svg"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">${css ? `<link rel="stylesheet" href="${css}.css">` : ''}<script>T=function(s,o){return(window.MOTS&&MOTS[s]||s).replace(/\\{(\\w+)\\}/g,function(_,k){return o[k]})};document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("vif")</script><!--donnees--><script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script></head>`;
 
 /* ---- haut de page ---- */
-const IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm.4 2A3.4 3.4 0 0 0 4 7.4v9.2A3.4 3.4 0 0 0 7.4 20h9.2a3.4 3.4 0 0 0 3.4-3.4V7.4A3.4 3.4 0 0 0 16.6 4H7.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>';
 const ici = (a, b) => a === b ? ' aria-current="page"' : '';
-export const barre = (u, pour = '') => `<header class="barre" id="barre"><nav aria-label="Menu principal"><a class="maison" href="index.html" aria-label="Accueil, Iamfastoner"${ici(u, 'accueil')}>${nom('nom')}</a>
-  <div class="ftr">${K.map(k => `<a href="${UNIVERS[k].page}" aria-label="${UNIVERS[k].nom}"${ici(k, u)}>${lettre(k)}<span>${UNIVERS[k].nom.split(' ')[0]}</span></a>`).join('')}</div>
-  <div class="liens"><a class="n" href="projets.html"${ici(u, 'projets')}>Projets</a><a class="n" href="index.html#remise">Code −${REMISE} %</a><a class="n" href="mailto:${MAIL}" data-contact>Contact</a><a class="ig" href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener" aria-label="Instagram">${IG}</a><!--langue-court--><a class="b-devis" href="${devis(pour || UNIVERS[u]?.pour)}"${ici(u, 'devis')}><span>Devis</span></a><button type="button" class="b-menu" id="b-menu" aria-haspopup="dialog" aria-label="Ouvrir le menu"><i></i><i></i></button></div></nav></header>
-<dialog class="menu" id="menu" aria-label="Menu"><div class="m-haut"><a href="index.html" aria-label="Accueil, Iamfastoner">${nom('nom')}</a><button type="button" class="fermer" aria-label="Fermer le menu"></button></div>
-  <div class="m-trois">${K.map(k => `<a href="${UNIVERS[k].page}"${ici(k, u)}>${img(UNIVERS[k].photo, '', '100vw', { pos: UNIVERS[k].pos })}${lettre(k)}<span><b>${UNIVERS[k].nom}</b><i>${UNIVERS[k].phrase}</i></span></a>`).join('')}</div>
-  <div class="m-bas"><a href="index.html">Accueil</a><a href="projets.html">Projets</a><a href="index.html#remise">Code −${REMISE} %</a><a href="index.html#questions">Questions</a><a href="mailto:${MAIL}" data-contact>Contact</a><!--langue--><a class="gros" href="${devis(pour || UNIVERS[u]?.pour)}">Demander un devis</a></div></dialog>`;
+/* le menu : cinq lignes en grand ; l'image à côté suit la ligne montrée */
+const LIGNES = u => [...K.map(k => [UNIVERS[k].page, UNIVERS[k].nom, UNIVERS[k].phrase, UNIVERS[k].photo, UNIVERS[k].pos, k]), ['projets.html', 'Projets', 'Tous les films et les séries', 'tek7-032', '38% 50%', 'projets'], ['mailto:' + MAIL, 'Contact', 'Une date, un lieu, une idée', 'mariage-024', '72% 50%', 'contact']];
+export const barre = (u, pour = '') => `<header class="barre" id="barre"><nav aria-label="Menu principal"><a class="maison" href="index.html" aria-label="Accueil, Iamfastoner"${ici(u, 'accueil')}>${logo()}</a>
+  <div class="liens">${K.map(k => `<a class="n" href="${UNIVERS[k].page}"${ici(k, u)}>${UNIVERS[k].nom.split(' ')[0]}</a>`).join('')}<a class="n" href="projets.html"${ici(u, 'projets')}>Projets</a><i class="trait-n" aria-hidden="true"></i></div>
+  <div class="droite"><!--langue-court--><a class="b-devis" href="${devis(pour || UNIVERS[u]?.pour)}"${ici(u, 'devis')}>Demander un devis</a><button type="button" class="b-menu" id="b-menu" aria-haspopup="dialog" aria-label="Ouvrir le menu"><span>Menu</span><b><i></i><i></i></b></button></div></nav></header>
+<dialog class="menu" id="menu" aria-label="Menu" autofocus tabindex="-1"><div class="m-vue" aria-hidden="true">${LIGNES(u).map(([, , , i, pos], n) => `<span${n ? '' : ' class="on"'}>${img(i, '', '(min-width:900px) 42vw, 100vw', { pos })}</span>`).join('')}</div>
+  <div class="m-corps"><div class="m-haut"><a href="index.html" aria-label="Accueil, Iamfastoner">${logo()}</a><button type="button" class="b-fermer fermer"><span>Fermer</span></button></div>
+  <ul class="m-liste">${LIGNES(u).map(([h, t, p, , , k]) => `<li><a href="${h}"${k === 'contact' ? ' data-contact' : ici(k, u)}><b><span>${t}</span></b><i>${p}</i></a></li>`).join('')}</ul>
+  <div class="m-bas"><div><a href="index.html">Accueil</a><a href="index.html#questions">Questions</a><a href="index.html#remise">Code −${REMISE} %</a><a href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener">Instagram</a><!--langue--></div><a class="gros" href="${devis(pour || UNIVERS[u]?.pour)}">Demander un devis</a></div></div></dialog>`;
+
+/* ---- ouverture commune aux trois univers : le film passe dans la lettre, puis on entre dedans (ouvre.js) ---- */
+const COEUR = { f: [470, 407.7, 28], t: [643, 540, 40], r: [936, 578, 39] };
+export const ouverture = (k, lignes, p, liens, photo, alt, nomFilm, fin, pos = '50% 50%') => { const [X, L] = BOITE[k], H = 248, [cx, cy, r] = COEUR[k];
+  return `<section class="ouvre" data-boite="${X},${L},${cx},${cy},${r}"><span class="ancre" id="film"></span><svg class="coupe" aria-hidden="true"><clipPath id="coupe" clipPathUnits="objectBoundingBox"><path transform="scale(${1 / L} ${1 / H}) translate(${-X} -378)" d="${FINI[k]}"/></clipPath></svg><div class="o-scene">
+  <div class="o-grille"><div class="o-place" style="aspect-ratio:${L}/${H}">${img(photo, '', '100vw', { vite: 1, pos })}</div><div class="h-mots o-mots"><h1>${lignes.map(l => `<span>${l}</span>`).join(' ')}</h1><p>${p}</p><div class="h-liens">${liens}</div></div></div>
+  <div class="o-fond">${img(photo, alt, '100vw', { vite: 1, pos })}${film(nomFilm)}</div><svg class="o-trou" aria-hidden="true"><path d="M-40000 -40000H40000V40000H-40000Z${FINI[k]}"/></svg>
+  <div class="o-fin">${fin}${pause}</div></div></section>`; };
+
+/* ---- un projet : l'image prend toute la largeur et porte le titre, la fiche et deux vues suivent ---- */
+export const projet = (id, [n, alt, pos], t, p, faits, liens, petites, f) => `<article class="projet" id="${id}"><header class="une"><figure>${img(n, alt, '100vw', { pos })}${f ? film(f) : ''}</figure><h2>${t}</h2></header><div class="p-corps"><div class="p-mots"><p>${p}</p><dl>${faits.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${liens}</div><div class="petites">${petites.map(([m, a, o]) => `<figure>${img(m, a, '(min-width:900px) 32vw, 50vw', { pos: o })}</figure>`).join('')}</div></div></article>`;
+/* une série de photos : le titre à gauche, le texte à droite, trois images dessous */
+export const serie = (id, t, p, liens, photos) => `<article class="serie" id="${id}"><header><h2>${t}</h2><div><p>${p}</p>${liens}</div></header><div class="s-photos">${photos.map(([m, a, o]) => `<figure>${img(m, a, '(min-width:900px) 33vw, 100vw', { pos: o })}</figure>`).join('')}</div></article>`;
 
 /* ---- fiche contact : elle s'ouvre sur place, depuis n'importe quel lien [data-contact] ---- */
 const fiche = `<dialog class="fiche" id="fiche" aria-labelledby="fiche-titre"><div class="f-corps">

@@ -22,9 +22,18 @@
     [fiche, menu].forEach(d => { d.addEventListener('close', () => { if (!D.querySelector('dialog[open]')) window.lenisFTR?.start(); }); d.addEventListener('click', e => { if (e.target === d || e.target.closest('.fermer')) d.close(); }); });
     $('b-menu').addEventListener('click', () => ouvrir(menu));
     menu.addEventListener('click', e => { const a = e.target.closest('a'); if (a && !a.matches('[data-contact]')) menu.close(); });
-    addEventListener('resize', () => { if (menu.open && innerWidth >= 1000) menu.close(); });
+    /* la ligne montrée ouvre son image ; au doigt, les lignes défilent toutes seules */
+    const lignes = tous('.m-liste a'), vues = tous('.m-vue span'), depart = Math.max(0, lignes.findIndex(a => a.hasAttribute('aria-current'))), doigt = matchMedia('(hover: none)').matches; let n = 0, tour = 0;
+    const montrer = i => { if (i === n) return; vues.forEach((v, k) => { v.classList.toggle('avant', k === n); v.classList.toggle('on', k === i); }); n = i; };
+    lignes.forEach((a, i) => { a.style.setProperty('--i', i); const va = () => { montrer(i); lignes.forEach(b => b.classList.toggle('vu', b === a)); }, quitte = () => a.classList.remove('vu'); if (!doigt) { a.addEventListener('pointerenter', va); a.addEventListener('pointerleave', quitte); } a.addEventListener('focus', () => { if (a.matches(':focus-visible')) va(); }); a.addEventListener('blur', quitte); });
+    $('b-menu').addEventListener('click', () => { montrer(depart); clearInterval(tour); if (D.documentElement.classList.contains('vif') && doigt) tour = setInterval(() => montrer((n + 1) % vues.length), 2600); }); menu.addEventListener('close', () => clearInterval(tour));
     D.addEventListener('click', e => { const a = e.target.closest('[data-contact]'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); if (menu.open) menu.close(); ouvrir(fiche); });
   }
+
+  /* ---- barre : le trait jaune glisse sous la page ouverte ou survolée ---- */
+  const rail = D.querySelector('.liens'), t = rail?.querySelector('.trait-n');
+  if (t) { const ici = rail.querySelector('[aria-current]'), poser = a => { t.style.setProperty('--w', a ? a.offsetWidth / rail.offsetWidth : 0); if (a) t.style.setProperty('--x', a.offsetLeft + 'px'); };
+    rail.querySelectorAll('.n').forEach(a => { a.addEventListener('pointerenter', () => poser(a)); a.addEventListener('focus', () => poser(a)); }); ['pointerleave', 'focusout'].forEach(e => rail.addEventListener(e, () => poser(ici))); const revoir = () => rail.offsetWidth && poser(ici); revoir(); D.fonts.ready.then(revoir); addEventListener('resize', revoir); }
 
   /* ---- parrainage (accueil) ---- */
   const p = $('parrain'); if (!p) return; const remise = p.dataset.remise; let code = '';

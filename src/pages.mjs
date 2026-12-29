@@ -10,7 +10,7 @@ const poser = (p, fr, vers, l) => { const [court, long, titre] = l === 'en' ? ['
 for (const [fr, en] of Object.entries(EN)) { h[en + '.html'] = poser(anglais(h[fr + '.html'], manque), fr, fr, 'fr').replace('<script src="', '<script src="en.js" defer></script><script src="'); h[fr + '.html'] = poser(h[fr + '.html'], fr, en, 'en'); }
 /* ce que le serveur ajoutera lui-même doit aussi avoir sa traduction */
 anglais(PRIVE + HEBERGEUR + blocAvis([{ texte: '', nom: '' }]) + ['Les derniers projets', 'Téléphone', 'Éditeur', 'Adresse', 'TVA', 'Responsable de la publication'].map(t => `<b>${t}</b>`).join(''), manque);
-for (const f of ['site', 'mariages', 'clips', 'devis', 'proposition', 'mouvement', 'effets', 'cine', 'intro']) for (const [, t] of fs.readFileSync(`src/${f}.js`, 'utf8').matchAll(/\bT\('((?:[^'\\]|\\.)*)'/g)) if (!Object.hasOwn(MOTS_JS, t)) manque.add(`${f}.js : ${t}`);
+for (const f of ['site', 'mariages', 'ouvre', 'devis', 'proposition', 'mouvement', 'effets', 'cine', 'intro']) for (const [, t] of fs.readFileSync(`src/${f}.js`, 'utf8').matchAll(/\bT\('((?:[^'\\]|\\.)*)'/g)) if (!Object.hasOwn(MOTS_JS, t)) manque.add(`${f}.js : ${t}`);
 if (manque.size) throw new Error(`Sans traduction anglaise (src/langue.mjs) :\n${[...manque].join('\n')}`);
 if (inutiles().length) throw new Error(`Traductions qui ne servent plus (src/langue.mjs) :\n${inutiles().join('\n')}`);
 

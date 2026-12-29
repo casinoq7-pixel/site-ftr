@@ -1,4 +1,4 @@
-/* Ouverture : le tracé se dessine, les films défilent dans le logo, le jaune le remplit, puis il s'ouvre en trois.
+/* Ouverture : le tracé se dessine, les films défilent dans le logo, le noir le remplit, puis il s'ouvre en trois.
    Chaque lettre part de son morceau du logo et prend sa forme pendant qu'elle s'écarte. Un geste suffit pour la passer. */
 (() => {
   const split = document.querySelector('.split'); if (!split) return;
@@ -34,7 +34,7 @@
       joue(l, [{ translate: `0 ${dy}px`, easing: 'cubic-bezier(.6,0,.4,1)' }, { translate: `0 ${dy + 124 * (u - v)}px`, offset: K, easing: ouvre }, { translate: '0 0' }], T2, D);
       joue(l, [{ transform: `translate(${dx}px,0) scale(${e})`, easing: 'cubic-bezier(.6,0,.4,1)' }, { transform: `translate(${fx}px,0) scale(${w * v / r.width})`, offset: K, easing: ouvre }, { transform: 'none' }], T2, D);
     } else joue(l, [{ transform: `translate(${dx}px,${dy}px) scale(${e})` }, { transform: 'none' }], T2, D, ouvre);
-    if (i) joue(l, [{ color: '#fbe563' }, { color: '#fff' }], T2 + 560 + plus, 460); else l.style.color = '#fbe563';
+    joue(l, [{ color: '#000' }, { color: '#fff' }], T2 + 380 + plus, 420);
     const f = l.querySelector('.fini'), de = l.dataset.de, vers = l.dataset.vers.match(/-?[\d.]+/g).map(Number);
     formes.push({ f, fin: f.getAttribute('d'), nb: de.match(/-?[\d.]+/g).map(Number), vers, trous: de.split(/-?[\d.]+/), a: joue(l, [{ outlineColor: 'transparent' }, { outlineColor: 'transparent' }], T2, D * (lignes ? K : .86), lignes ? 'cubic-bezier(.6,0,.4,1)' : ouvre) });
     const ph = p.querySelector('.photo');
@@ -51,6 +51,6 @@
     requestAnimationFrame(dessiner);
   };
   dessiner();
-  const finir = () => { if (fini) return; fini = true; o.remove(); A.forEach(a => a.finish()); formes.forEach(m => m.f.setAttribute('d', m.fin)); split.querySelectorAll('.pan').forEach(p => { p.style.overflow = ''; p.querySelector('.l').style.color = ''; }); split.dataset.pose = 1; split.dataset.ouvert = 1; setTimeout(() => delete split.dataset.pose, 1500); };
+  const finir = () => { if (fini) return; fini = true; o.remove(); A.forEach(a => a.finish()); formes.forEach(m => m.f.setAttribute('d', m.fin)); split.querySelectorAll('.pan').forEach(p => { p.style.overflow = ''; }); split.dataset.pose = 1; split.dataset.ouvert = 1; setTimeout(() => delete split.dataset.pose, 1500); };
   der.onfinish = finir; ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, finir, { once: true, passive: true }));
 })();
