@@ -3,10 +3,10 @@
 import { REMISE } from './config.mjs';
 const R = REMISE;
 /* page française → page anglaise */
-export const EN = { index: 'en', mariages: 'en-weddings', entreprises: 'en-business', clips: 'en-music', projets: 'en-projects', galerie: 'en-gallery', 'a-propos': 'en-about', questions: 'en-questions', devis: 'en-quote', mentions: 'en-legal', proposition: 'en-proposal' };
+export const EN = { index: 'en', mariages: 'en-weddings', entreprises: 'en-business', clips: 'en-music', projets: 'en-projects', galerie: 'en-gallery', avis: 'en-reviews', 'a-propos': 'en-about', questions: 'en-questions', devis: 'en-quote', mentions: 'en-legal', proposition: 'en-proposal' };
 export const FR = Object.fromEntries(Object.entries(EN).map(([a, b]) => [b, a]));
 /* identique dans les deux langues */
-const PAREIL = new Set(['FTR, Iamfastoner', 'FROM PASSION TO PROFESSION', 'YOUR STORY.', 'YOUR IDENTITY.', 'I AM FASTONER', 'EN', 'FR', 'English', 'Français', 'Contact', 'Questions', 'Tek Fight 007', 'One day, a memory, a film', 'Da Shit', 'Instagram', 'WhatsApp', 'SIRET', 'Ville de Meaux', 'Alema Business School', 'Crédit Agricole', 'Tek Gym', 'Tek Fight', 'Iamfastoner', '&amp;', 'Mr Marchisio', 'Format', 'Momotek', 'Macadam Lords Music', 'Lightdiction', 'Shanaya Ndombe', 'Paris', 'Production', 'Meaux World Cup', 'Association Transmission', 'Triste mélodie', 'Dymak', 'Roulera', 'Stony', 'Portraits', 'Photos', 'Clip', 'Menu', 'Violet']);
+const PAREIL = new Set(['FTR, Iamfastoner', 'Justine', 'Thomas', 'Cha', 'FROM PASSION TO PROFESSION', 'YOUR STORY.', 'YOUR IDENTITY.', 'I AM FASTONER', 'EN', 'FR', 'English', 'Français', 'Contact', 'Questions', 'Tek Fight 007', 'One day, a memory, a film', 'Da Shit', 'Instagram', 'WhatsApp', 'SIRET', 'Ville de Meaux', 'Alema Business School', 'Crédit Agricole', 'Tek Gym', 'Tek Fight', 'Iamfastoner', '&amp;', 'Mr Marchisio', 'Format', 'Momotek', 'Macadam Lords Music', 'Lightdiction', 'Shanaya Ndombe', 'Paris', 'Production', 'Meaux World Cup', 'Association Transmission', 'Triste mélodie', 'Dymak', 'Roulera', 'Stony', 'Portraits', 'Photos', 'Clip', 'Menu', 'Violet']);
 const MOTS = {
   /* partout */
   'Fermer': 'Close', 'Une date, un lieu, une idée': 'A date, a place, an idea', 'Voir les films': 'Watch the films',
@@ -22,6 +22,21 @@ const MOTS = {
   'Voir le film': 'Watch the film', 'Voir le film sur Instagram': 'Watch the film on Instagram', 'Voir la série': 'See the series', 'Nous écrire': 'Write to us', 'Les offres': 'What we offer',
   [`Le tarif dépend de la durée, du lieu et de l’équipe. Avec un code, c’est −${R} %.`]: `The price depends on the length, the place and the crew. With a code, you get ${R}% off.`,
   /* accueil */
+  'Avis': 'Reviews',
+  'La parole aux mariés': 'In the couples’ words',
+  'sur 5': 'out of 5',
+  '3 avis sur Mariages.net': '3 reviews on Mariages.net',
+  'Recommandé par 100 % des couples': 'Recommended by 100% of couples',
+  '« Tu as su capturer l’émotion, les sourires et tous ces petits instants précieux »': '“You captured the emotion, the smiles and all those precious little moments”',
+  'Mariage en octobre 2025': 'Wedding in October 2025',
+  'Cérémonie de mariage': 'Wedding ceremony',
+  '3 février 2026': '3 February 2026',
+  '31 janvier 2026': '31 January 2026',
+  '5 sur 5': '5 out of 5',
+  'Lire les avis complets sur Mariages.net': 'Read the full reviews on Mariages.net (in French)',
+  'Votre mariage, votre film.': 'Your wedding, your film.',
+  'Avis, FTR': 'Reviews, FTR',
+  'Les avis des mariés filmés par Iamfastoner.': 'Reviews from couples filmed by Iamfastoner.',
   'À propos de moi': 'About me',
   'Passionné de création depuis toujours, j’ai commencé par le dessin, le graphisme et les fresques murales. Mes voyages m’ont ensuite amené vers la photographie, puis mon amour pour la musique vers la réalisation de clips.': 'I have always loved creating. I started with drawing, graphic design and murals. Travelling then led me to photography, and my love of music to directing music videos.',
   'Depuis 2019, j’ai développé mon savoir-faire à travers différents projets et collaborations avec des artistes, des marques et des entreprises, en construisant progressivement ma propre identité visuelle.': 'Since 2019 I have developed my craft through projects and collaborations with artists, brands and companies, gradually building my own visual identity.',

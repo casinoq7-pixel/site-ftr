@@ -1,4 +1,4 @@
-import { K, UNIVERS, LOGO, tete, barre, pied, avis, confiance, etapes, moi, lettre, img, film, devis, pause } from '../commun.mjs';
+import { K, UNIVERS, LOGO, tete, barre, pied, avis, confiance, etapes, moi, temoins, lettre, img, film, devis, pause } from '../commun.mjs';
 const QUESTIONS = [
   ['Quels sont vos délais de réalisation ?', 'Ils dépendent du tournage et du montage. Donnez-nous votre date : nous fixons le délai avec vous dans le devis.'],
   ['Vous déplacez-vous en France et à l’international ?', 'Oui. Nous sommes à Meaux, nous tournons à Paris, et nous nous déplaçons en France et à l’étranger, là où le projet le demande.'],
@@ -12,6 +12,6 @@ export default () => tete('FTR, Iamfastoner', 'Iamfastoner, réalisateur. Mariag
   ${K.map(k => { const u = UNIVERS[k]; return `<a class="pan p-${k}" href="${u.page}"><span class="cadre"><span class="photo"><span>${img(u.photo, '', '(min-width:760px) 45vw, 100vw', { vite: 1, pos: u.pos })}${film(u.film)}</span></span>${lettre(k, 2)}</span><span class="mots"><b><span>${u.nom}</span></b><i><span>${u.phrase}</span></i></span></a>`; }).join('')}
 </div>${pause}</section>
 <main><section class="index"><h2>Ce que nous proposons</h2>${K.map(k => { const u = UNIVERS[k]; return `<a href="${u.page}" data-u="${k}">${lettre(k)}<h3>${u.nom}</h3><p>${u.offres.map(o => o[0]).join('<br>')}</p></a>`; }).join('')}</section>
-${confiance}${moi('h2')}${avis}${etapes}
+${confiance}${moi('h2')}${temoins()}${avis}${etapes}
 <section class="faq" id="questions"><h2>Vos questions</h2><div>${QUESTIONS.map(([q, a]) => `<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}<a class="voir" href="questions.html">Toutes les questions</a></div></section>
 <section class="invite" id="contact"><h2>Racontez-nous votre projet.</h2><p>Chaque projet commence par une idée. Donnons-lui vie ensemble.</p><a class="gros" href="${devis()}">Demander un devis</a></section></main>` + pied('accueil', ['intro.js', 'verre.js']);

@@ -1,6 +1,6 @@
 /* L'écran « Site » : tout ce qui se change sans toucher au code. Un changement est en ligne en quelques secondes. */
-import { $, e, appel, dire, rater, bouton, formulaire, champ, sur, garde, lisible, onglets } from './bureau-base.js?v=80e3aa57';
-import { choisir, identifiant } from './bureau-medias.js?v=80e3aa57';
+import { $, e, appel, dire, rater, bouton, formulaire, champ, sur, garde, lisible, onglets } from './bureau-base.js?v=50c5c743';
+import { choisir, identifiant } from './bureau-medias.js?v=50c5c743';
 const RUBRIQUES = [['infos', 'Coordonnées'], ['logos', 'Logos clients'], ['projets', 'Projets'], ['films', 'Films complets'], ['textes', 'Textes'], ['photos', 'Photos'], ['avis', 'Avis']], UNIVERS = [['f', 'Mariage'], ['t', 'Publicité et reportage'], ['r', 'Clips et films']];
 let origine; const page = async () => origine ||= await (await fetch('bureau.json')).json();
 export async function site([ici = 'infos'], { refaire }) {

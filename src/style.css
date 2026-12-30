@@ -69,7 +69,7 @@ fieldset input:checked+span{background:var(--encre);color:var(--fond);border-col
 .fermer{position:relative;width:44px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer;margin-right:-10px}.fermer::before,.fermer::after{content:'';position:absolute;right:6px;top:calc(50% - 1px);width:30px;height:1.5px;background:currentColor;rotate:45deg;transition:rotate .45s var(--doux)}.fermer::after{rotate:-45deg}.b-fermer{width:auto;padding-right:52px;margin-right:-6px}
 @media(hover:hover){.b-devis:hover::before{translate:0 0}.b-devis:hover{color:#000}.b-menu:hover i:first-child{scale:.6 1}.b-menu:hover i:last-child{scale:1 1}.fermer:hover::before{rotate:135deg}.fermer:hover::after{rotate:45deg}}
 @media(min-width:360px){.b-devis{display:grid}}@media(max-width:479px){.b-devis{height:38px;padding:0 14px}}@media(min-width:760px){.langue,.b-insta{display:grid}}
-@media(min-width:1000px){.barre nav{grid-template-columns:1fr auto 1fr}.liens{display:flex;gap:clamp(22px,2.6vw,52px)}.droite{justify-self:end}.maison .logo{height:27px}}
+@media(min-width:1180px){.barre nav{grid-template-columns:1fr auto 1fr}.liens{display:flex;gap:clamp(22px,2.6vw,52px)}.droite{justify-self:end}.maison .logo{height:27px}}
 /* Réalisations : trois univers, en petit, sous la barre */
 .univers{position:absolute;left:0;right:0;top:100%;background:var(--fond);border-block:1px solid var(--trait);padding:26px var(--m) 14px;visibility:hidden;opacity:0;translate:0 -10px;transition:opacity .3s,translate .45s var(--doux),visibility 0s .3s}.deplie .univers{visibility:visible;opacity:1;translate:0 0;transition:opacity .3s,translate .45s var(--doux)}
 .univers>div{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.6vw,30px);max-width:900px;margin:auto}.univers p{text-align:center;margin-top:10px}.univers p a{display:inline-block;padding:12px 0;font-size:15px}
@@ -221,6 +221,13 @@ html.lenis{scroll-behavior:auto}
 .moi .h-liens{margin:0}.moi .gros{background:#fff;color:#111}
 @media(min-width:760px){.moi article{grid-template-columns:1fr 1fr;gap:clamp(34px,6vw,120px);align-items:center}.moi figure{width:min(100%,calc(66svh*var(--r)));min-width:min(100%,280px)}.moi article:nth-of-type(even) figure{order:2;justify-self:end}
 .moi article:last-of-type{grid-template-columns:.72fr 1.28fr}}
+/* ---- avis de Mariages.net ---- */
+.temoins h2,.noces h2{font-size:clamp(32px,4.6vw,86px);margin-bottom:clamp(34px,4.5vw,80px)}.temoins h1{font-size:clamp(38px,7vw,130px);line-height:1;margin-bottom:clamp(34px,4.5vw,80px)}.page-avis .temoins:first-child{padding-top:clamp(40px,6vw,90px)}.noces .galerie{padding:0}.etoiles{display:block;height:1.1em;width:auto;fill:currentColor}
+.t-grille{display:grid;gap:44px}.t-note b{display:flex;align-items:baseline;gap:.16em;font-size:clamp(76px,9vw,180px);line-height:.86;font-weight:800;font-stretch:125%;letter-spacing:-.04em}.t-note b span{font-size:clamp(17px,1.2vw,22px);font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--gris)}.t-note .etoiles{font-size:clamp(20px,1.5vw,28px);margin:24px 0 16px}.t-note p{color:var(--gris);line-height:1.55}
+.temoins blockquote{font-weight:600;font-size:clamp(25px,3vw,60px);line-height:1.16;letter-spacing:-.02em;text-wrap:balance}.temoins figcaption{margin-top:22px;color:var(--gris)}
+.temoins ul{margin:clamp(40px,5vw,90px) 0 34px}.temoins li{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:20px 0;border-top:1px solid var(--trait);align-items:center}.temoins li:last-child{border-bottom:1px solid var(--trait)}.temoins li>span:not(.cache){color:var(--gris);grid-column:1}.temoins li .etoiles{grid-column:2;grid-row:1}
+@media(min-width:760px){.t-grille{grid-template-columns:1fr 2fr;gap:clamp(34px,6vw,120px);align-items:start}.temoins li{grid-template-columns:1fr 1fr 1fr auto}.temoins li>span:not(.cache){grid-column:auto}.temoins li .etoiles{grid-column:4}}
+
 /* ---- logos clients : une grille fixe, en gris anthracite ---- */
 .clients{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(30px,8vw,46px) clamp(24px,5vw,90px);align-items:center;justify-items:center}.clients li{display:grid;place-items:center;height:clamp(76px,8vw,150px);width:100%}.clients img{width:auto;max-width:100%;height:calc(var(--h)*clamp(62px,6vw,108px));object-fit:contain;filter:grayscale(1) brightness(.52) contrast(1.1)}
 @media(min-width:760px){.clients{grid-template-columns:repeat(4,1fr);row-gap:clamp(40px,5vw,90px)}}
