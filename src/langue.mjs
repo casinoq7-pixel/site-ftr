@@ -6,7 +6,7 @@ const R = REMISE;
 export const EN = { index: 'en', mariages: 'en-weddings', entreprises: 'en-business', clips: 'en-music', projets: 'en-projects', galerie: 'en-gallery', 'a-propos': 'en-about', questions: 'en-questions', devis: 'en-quote', mentions: 'en-legal', proposition: 'en-proposal' };
 export const FR = Object.fromEntries(Object.entries(EN).map(([a, b]) => [b, a]));
 /* identique dans les deux langues */
-const PAREIL = new Set(['FTR, Iamfastoner', 'I AM FASTONER', 'EN', 'FR', 'English', 'Français', 'Contact', 'Questions', 'Tek Fight 007', 'One day, a memory, a film', 'Da Shit', 'Instagram', 'WhatsApp', 'SIRET', 'Ville de Meaux', 'Alema Business School', 'Crédit Agricole', 'Tek Gym', 'Tek Fight', 'Iamfastoner', '&amp;', 'Mr Marchisio', 'Format', 'Momotek', 'Macadam Lords Music', 'Lightdiction', 'Shanaya Ndombe', 'Paris', 'Production', 'Meaux World Cup', 'Association Transmission', 'Triste mélodie', 'Dymak', 'Roulera', 'Stony', 'Portraits', 'Photos', 'Clip', 'Menu', 'Violet']);
+const PAREIL = new Set(['FTR, Iamfastoner', 'FROM PASSION TO PROFESSION', 'YOUR STORY.', 'YOUR IDENTITY.', 'I AM FASTONER', 'EN', 'FR', 'English', 'Français', 'Contact', 'Questions', 'Tek Fight 007', 'One day, a memory, a film', 'Da Shit', 'Instagram', 'WhatsApp', 'SIRET', 'Ville de Meaux', 'Alema Business School', 'Crédit Agricole', 'Tek Gym', 'Tek Fight', 'Iamfastoner', '&amp;', 'Mr Marchisio', 'Format', 'Momotek', 'Macadam Lords Music', 'Lightdiction', 'Shanaya Ndombe', 'Paris', 'Production', 'Meaux World Cup', 'Association Transmission', 'Triste mélodie', 'Dymak', 'Roulera', 'Stony', 'Portraits', 'Photos', 'Clip', 'Menu', 'Violet']);
 const MOTS = {
   /* partout */
   'Fermer': 'Close', 'Une date, un lieu, une idée': 'A date, a place, an idea', 'Voir les films': 'Watch the films',
@@ -22,6 +22,13 @@ const MOTS = {
   'Voir le film': 'Watch the film', 'Voir le film sur Instagram': 'Watch the film on Instagram', 'Voir la série': 'See the series', 'Nous écrire': 'Write to us', 'Les offres': 'What we offer',
   [`Le tarif dépend de la durée, du lieu et de l’équipe. Avec un code, c’est −${R} %.`]: `The price depends on the length, the place and the crew. With a code, you get ${R}% off.`,
   /* accueil */
+  'À propos de moi': 'About me',
+  'Passionné de création depuis toujours, j’ai commencé par le dessin, le graphisme et les fresques murales. Mes voyages m’ont ensuite amené vers la photographie, puis mon amour pour la musique vers la réalisation de clips.': 'I have always loved creating. I started with drawing, graphic design and murals. Travelling then led me to photography, and my love of music to directing music videos.',
+  'Depuis 2019, j’ai développé mon savoir-faire à travers différents projets et collaborations avec des artistes, des marques et des entreprises, en construisant progressivement ma propre identité visuelle.': 'Since 2019 I have developed my craft through projects and collaborations with artists, brands and companies, gradually building my own visual identity.',
+  'Aujourd’hui, je mets mon expérience, mon regard et ma créativité au service de chaque projet. Mon objectif : créer une expérience visuelle forte, singulière et fidèle à votre identité, en tenant compte de vos ambitions et de votre budget.': 'Today I put my experience, my eye and my creativity into every project. My goal: to create a strong, distinctive visual experience that is true to your identity, with your ambitions and your budget in mind.',
+  'Iamfastoner de face, bob noir, devant un fond rouge': 'Iamfastoner facing the camera in a black bucket hat, against a red background',
+  'Iamfastoner en tournage, la caméra sur son stabilisateur, en noir et blanc': 'Iamfastoner on set with a camera on its stabiliser, in black and white',
+  'Iamfastoner assis dans son studio, une caméra dans les mains, le logo FTR sur une vieille télévision': 'Iamfastoner sitting in the studio holding a camera, the FTR logo on an old television',
   'Iamfastoner, réalisateur. Mariage, publicité et reportage, clips et films.': 'Iamfastoner, director. Weddings, advertising and documentary, music videos and films.',
   'I am Fastoner, accueil': 'I am Fastoner, home',
   'Réalisations': 'Work',
@@ -38,11 +45,6 @@ const MOTS = {
   'Le film de votre vie': 'The film of your life',
   'Interviews, podcasts, documentaires, films institutionnels': 'Interviews, podcasts, documentaries, corporate films',
   'Clips musicaux, live sessions, créations visuelles': 'Music videos, live sessions, visual creations',
-  'Portrait à fournir': 'Portrait to come',
-  'Réalisateur depuis 2019, j’ai construit mon regard à travers les clips musicaux et un tour du monde, qui ont façonné ma vision de l’image.': 'A director since 2019, I built my eye through music videos and a trip around the world, which shaped the way I see images.',
-  'Aujourd’hui, je réalise des films publicitaires, documentaires, artistiques et événementiels pour des marques, des artistes, des entreprises et des particuliers.': 'Today I direct commercials, documentaries, art films and event films for brands, artists, companies and private clients.',
-  'Mon ambition : donner à chaque projet une identité visuelle singulière et cinématographique.': 'My ambition: to give every project a distinctive, cinematic visual identity.',
-  'Découvrir mon univers': 'Discover my world',
   'Ce que nous proposons': 'What we offer',
   'Comment ça se passe ?': 'How does it work?',
   'Votre projet': 'Your project',
@@ -75,10 +77,8 @@ const MOTS = {
   'Des mariés marchent sur le parvis d’une église, en noir et blanc': 'Newlyweds walking in front of a church, in black and white',
   'Un boxeur lève la jambe devant la pyramide du Louvre': 'A fighter raising a leg in front of the Louvre pyramid',
   'Choisissez un univers': 'Pick a section',
-  
   'Le film': 'The film', 'Film et photos': 'Film and photos', 'Le teaser': 'The teaser', 'Le film d’entreprise': 'The company film', 'La publicité': 'The ad', 'L’événement': 'The event', 'Le clip': 'The music video', 'La création': 'Creative work', 'Les visuels de sortie': 'Release visuals',
   'Une Aston Martin, deux motos et un ring.': 'An Aston Martin, two motorbikes and a ring.', 'Films de mariage, avec Mr Marchisio.': 'Wedding films, with Mr Marchisio.', 'Création écrite par Shanaya Ndombe.': 'A piece written by Shanaya Ndombe.',
-  
   'Sur votre premier projet': 'On your first project', 'Carte de parrainage': 'Referral card', 'AMI-VOTRE-NOM': 'AMI-YOUR-NAME', [`−${R} % pour votre ami`]: `${R}% off for your friend`, [`puis −${R} % pour vous`]: `then ${R}% off for you`, 'Touchez la carte pour la retourner': 'Tap the card to flip it', [`Carte −${R} %, appuyez pour la retourner`]: `${R}% off card, press to flip it`,
   'Avec un code promo': 'With a promo code', 'Tapez': 'Enter', [`dans votre demande : ${R} % en moins sur votre premier projet.`]: `in your request and get ${R}% off your first project.`, 'En parrainant quelqu’un': 'By referring someone',
   [`Créez votre code et donnez-le autour de vous. Votre ami a −${R} % sur son premier projet. Quand il est réglé, vous avez −${R} % sur votre prochain.`]: `Create your code and pass it around. Your friend gets ${R}% off their first project. Once it’s paid, you get ${R}% off your next one.`,

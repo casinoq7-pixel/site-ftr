@@ -24,10 +24,10 @@
     const cl = ['r-3', 'r-f', 'r-l', 'r-b', 'r-d'];
     const poser = (sel, c) => tous(sel).forEach(e => { const r = e.getBoundingClientRect(); if (r.top < bas) return; e.style.setProperty('--i', [...e.parentNode.children].indexOf(e) % 5); e.classList.add(c); vus.observe(e); });
     /* titres : chaque mot sort de sa ligne */
-    tous('main h2:not(.etape h2),.confiance h2,.index h2,.index h3,.etapes h2,.etapes h3,.remise h2,.faq h2,.offres h3,.appel h2,.h-mots h1,.tous h1,.titre-page h1,.jour h2,.moi h1,.moi h2,.invite h2').filter(t => !t.closest('.textes,.offre,.merci')).forEach(t => {
-      const m = t.textContent.split(/ /); t.textContent = ''; m.forEach((x, i) => { if (i) t.append(' '); const a = D.createElement('span'), b = D.createElement('span'); a.className = 'mo'; b.textContent = x; b.style.setProperty('--i', i); a.append(b); t.append(a); });
+    tous('main h2:not(.etape h2),.confiance h2,.index h2,.index h3,.etapes h2,.etapes h3,.remise h2,.faq h2,.offres h3,.appel h2,.h-mots h1,.tous h1,.titre-page h1,.jour h2,.moi h3,.invite h2').filter(t => !t.closest('.textes,.offre,.merci')).forEach(t => {
+      t.querySelectorAll('br').forEach(b => b.replaceWith(' \n')); const m = t.textContent.split(/ /); t.textContent = ''; m.forEach((x, i) => { if (x[0] === '\n') { t.append(D.createElement('br')); x = x.slice(1); } else if (i) t.append(' '); const a = D.createElement('span'), b = D.createElement('span'); a.className = 'mo'; b.textContent = x; b.style.setProperty('--i', i); a.append(b); t.append(a); });
       const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); t.classList.add('dit-in'); } }, { rootMargin: '0px 0px -6% 0px' }); o.observe(t); });
-    poser('.etapes li,.offres li,.faq details,.index a,.p-mots dl div', 'r-b'); poser('.moi figure,.moi div>p,.moi .voir,.clients li,.galerie figure', 'r-d');
+    poser('.etapes li,.offres li,.faq details,.index a,.p-mots dl div', 'r-b'); poser('.moi figure,.m-titre,.moi article p,.clients li,.galerie figure', 'r-d');
     const fin = D.querySelector('.final'); if (fin) new IntersectionObserver(e => fin.classList.toggle('in', e[0].isIntersecting), { threshold: .45 }).observe(fin);
     poser('.petites img,.s-photos img,.vue', 'r-3');
     poser('.album figure,.projet .une figure', 'r-f');

@@ -89,10 +89,13 @@ export const offres = (u, titre = 'Les offres') => `<section class="offres"><h2>
 const ETAPES = [['Votre projet', 'Vous partagez votre idée, vos besoins et votre date.'], ['Notre échange', 'Nous définissons ensemble la direction artistique et les objectifs de votre projet.'], ['La réalisation', 'De la préparation à la livraison, votre projet prend vie.']];
 export const etapes = `<section class="etapes"><h2>Comment ça se passe ?</h2><ol>${ETAPES.map(([t, p]) => `<li><h3>${t}</h3><p>${p}</p></li>`).join('')}</ol></section>`;
 
-/* ---- I am Fastoner : le portrait et la présentation. Le portrait est src/img/portrait ; tant qu'il n'est pas là, sa place reste vide et c'est écrit dessus. ---- */
-export const PORTRAIT = !!IMG.portrait;
-const BIO = ['Réalisateur depuis 2019, j’ai construit mon regard à travers les clips musicaux et un tour du monde, qui ont façonné ma vision de l’image.', 'Aujourd’hui, je réalise des films publicitaires, documentaires, artistiques et événementiels pour des marques, des artistes, des entreprises et des particuliers.', 'Mon ambition : donner à chaque projet une identité visuelle singulière et cinématographique.'];
-export const moi = (h, liens) => `<section class="moi"><figure>${PORTRAIT ? img('portrait', 'Iamfastoner', '(min-width:900px) 45vw, 100vw') : '<div class="a-fournir">Portrait à fournir</div>'}</figure><div><${h}>I AM FASTONER</${h}><p class="m-sous">Derrière l’image</p>${BIO.map(p => `<p>${p}</p>`).join('')}${liens}</div></section>`;
+/* ---- à propos de moi : trois photos, trois textes, en alternance. Dans l'ordre : titre, texte, photo de src/img, description. La dernière partie est la signature. ---- */
+const MOI = [
+  ['I AM FASTONER', 'Passionné de création depuis toujours, j’ai commencé par le dessin, le graphisme et les fresques murales. Mes voyages m’ont ensuite amené vers la photographie, puis mon amour pour la musique vers la réalisation de clips.', 'moi-rouge', 'Iamfastoner de face, bob noir, devant un fond rouge'],
+  ['FROM PASSION TO PROFESSION', 'Depuis 2019, j’ai développé mon savoir-faire à travers différents projets et collaborations avec des artistes, des marques et des entreprises, en construisant progressivement ma propre identité visuelle.', 'moi-camera', 'Iamfastoner en tournage, la caméra sur son stabilisateur, en noir et blanc'],
+  ['YOUR STORY. YOUR IDENTITY.', 'Aujourd’hui, je mets mon expérience, mon regard et ma créativité au service de chaque projet. Mon objectif : créer une expérience visuelle forte, singulière et fidèle à votre identité, en tenant compte de vos ambitions et de votre budget.', 'moi-studio', 'Iamfastoner assis dans son studio, une caméra dans les mains, le logo FTR sur une vieille télévision'],
+];
+export const moi = (h, liens = '') => `<section class="moi"><${h} class="m-titre">À propos de moi</${h}>${MOI.map(([t, p, n, a]) => `<article style="--r:${(IMG[n].w / IMG[n].h).toFixed(4)}"><figure>${img(n, a, '(min-width:760px) 44vw, 90vw')}</figure><div><h3>${t.replace('. ', '.<br>')}</h3><p>${p}</p></div></article>`).join('')}${liens}</section>`;
 
 /* ---- bas de page ---- */
 /* la signature : les films passent dans le logo, en petit. Le fond de la page est percé à la forme du logo. */

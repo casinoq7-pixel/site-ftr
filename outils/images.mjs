@@ -12,9 +12,10 @@ await Promise.all(fs.readdirSync('sources').filter(f=>f.endsWith('.jpg')&&f!=='l
     im=sharp(await sharp(await coupe(0,0,1080,1650)).composite([{input:o}]).toBuffer()); }
   if(/^tek7-/.test(nom)) im=sharp(await coupe(0,100,1276,520)); // sans les bandes noires
   if(nom==='mwc-affiche') im=sharp(await coupe(0,0,1080,1700));
+  const moi=/^moi-/.test(nom); if(moi) im=im.keepIccProfile(); // portraits : couleurs d'origine, profil compris
   const b=await im.toBuffer(), {width:w,height:h}=await sharp(b).metadata();
   const max=Math.min(w,h>w?2200:3200), ls=[480,900,1440,2160].filter(x=>x<max*.9); ls.push(max);
-  await Promise.all(ls.map(l=>sharp(b).resize(l).webp({quality:l>2000?74:84,smartSubsample:true}).toFile(`${out}/${nom}-${l}.webp`)));
+  await Promise.all(ls.map(l=>(moi?sharp(b).keepIccProfile():sharp(b)).resize(l).webp({quality:l>2000?74:84,smartSubsample:true}).toFile(`${out}/${nom}-${l}.webp`)));
   index[nom]={w:max,h:Math.round(h*max/w),l:ls};
 }));
 fs.writeFileSync('src/images.json',JSON.stringify(Object.fromEntries(Object.entries(index).sort()),null,0));

@@ -213,10 +213,14 @@ html.lenis{scroll-behavior:auto}
 /* ---- derniers projets et avis, ajoutés depuis le bureau ---- */
 .nouveaux h2,.avis h2{font-size:clamp(34px,6vw,100px);margin-bottom:clamp(24px,3vw,46px)}
 .avis ul{display:grid;gap:34px 44px}.avis li{padding-top:26px;border-top:1px solid var(--trait)}.avis blockquote{font-weight:600;font-size:clamp(20px,2vw,28px);line-height:1.32;letter-spacing:-.01em;text-wrap:pretty}.avis li p{display:grid;margin-top:16px}.avis li b{font-weight:800}@media(min-width:900px){.avis ul:has(li+li){grid-template-columns:1fr 1fr}}
-/* ---- I am Fastoner ---- */
-.moi{display:grid;gap:34px}.moi figure{overflow:hidden}.moi figure img,.a-fournir{aspect-ratio:4/5;object-fit:cover}.a-fournir{display:grid;place-items:center;background:var(--b);color:var(--gris);font-size:15px}
-.moi h1,.moi h2{font-size:clamp(32px,4.6vw,86px)}.m-sous{font-size:clamp(18px,1.5vw,26px);color:var(--gris);margin:10px 0 clamp(24px,3vw,54px)}.moi div>p:not(.m-sous){max-width:32em;font-size:clamp(17px,1.25vw,22px);line-height:1.6}.moi div>p+p:not(.m-sous){margin-top:1.1em}.moi .m-sous+p{margin-top:0!important}.moi .voir{margin-top:20px}.moi .h-liens{margin-top:30px}.moi .h-liens .voir{margin:0}
-@media(min-width:900px){.moi{grid-template-columns:.82fr 1fr;gap:clamp(50px,8vw,170px);align-items:center}.moi figure{max-height:84svh}.moi figure img,.a-fournir{max-height:84svh}}
+/* ---- à propos de moi : fond noir, photos entières, textes en alternance ---- */
+.moi{background:#0a0a0a;color:#fff;display:grid;gap:clamp(60px,6.5vw,130px);--gris:#b9b7b0}.m-titre{font-size:clamp(15px,1.05vw,20px);font-weight:400;font-stretch:100%;letter-spacing:0;line-height:1.4;color:var(--gris);margin-bottom:calc(clamp(30px,4vw,80px)*-1)}
+.moi article{display:grid;gap:26px;counter-increment:m}.moi figure{overflow:hidden}.moi figure img{aspect-ratio:var(--r);height:auto}
+.moi article>div::before{content:'0' counter(m);display:block;font-size:15px;color:var(--gris);margin-bottom:14px}.moi h3{font-size:clamp(28px,3.5vw,68px);line-height:1.04}.moi article p{max-width:31em;margin-top:clamp(16px,1.6vw,30px);font-size:clamp(17px,1.2vw,22px);line-height:1.6;color:#dedcd5}
+.moi article:last-of-type h3{font-size:clamp(33px,5.2vw,104px);line-height:.98}
+.moi .h-liens{margin:0}.moi .gros{background:#fff;color:#111}
+@media(min-width:760px){.moi article{grid-template-columns:1fr 1fr;gap:clamp(34px,6vw,120px);align-items:center}.moi figure{width:min(100%,calc(66svh*var(--r)));min-width:min(100%,280px)}.moi article:nth-of-type(even) figure{order:2;justify-self:end}
+.moi article:last-of-type{grid-template-columns:.72fr 1.28fr}}
 /* ---- logos clients : une grille fixe, en gris anthracite ---- */
 .clients{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(30px,8vw,46px) clamp(24px,5vw,90px);align-items:center;justify-items:center}.clients li{display:grid;place-items:center;height:clamp(76px,8vw,150px);width:100%}.clients img{width:auto;max-width:100%;height:calc(var(--h)*clamp(62px,6vw,108px));object-fit:contain;filter:grayscale(1) brightness(.52) contrast(1.1)}
 @media(min-width:760px){.clients{grid-template-columns:repeat(4,1fr);row-gap:clamp(40px,5vw,90px)}}
