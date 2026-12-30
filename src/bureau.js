@@ -5,8 +5,8 @@ import { site } from './bureau-site.js';
 
 const app = $('#app'), logo = c => { const n = 'http://www.w3.org/2000/svg', x = document.createElementNS(n, 'svg'), u = document.createElementNS(n, 'use'); x.setAttribute('viewBox', '308 374 702 255'); x.setAttribute('class', c); x.setAttribute('role', 'img'); x.setAttribute('aria-label', 'FTR'); u.setAttribute('href', '#ftr'); x.append(u); return x; };
 const ECRANS = { accueil: ['Accueil', accueil], demandes: ['Demandes', demandes], devis: ['Devis', devis], dates: ['Dates', dates], site: ['Site', site], codes: ['Codes', codes], historique: ['Historique', historique], acces: ['Accès', acces] };
-const PAGES = { accueil: 'Accueil', mariages: 'Mariages', entreprises: 'Entreprises', clips: 'Clips et création', projets: 'Projets', devis: 'Demande de devis', mentions: 'Mentions légales', 404: 'Page introuvable' };
-for (const [k, n] of Object.entries({ en: 'Accueil', 'en-weddings': 'Mariages', 'en-business': 'Entreprises', 'en-music': 'Clips et création', 'en-projects': 'Projets', 'en-quote': 'Demande de devis', 'en-legal': 'Mentions légales' })) PAGES[k] = `${n}, en anglais`;
+const PAGES = { accueil: 'Accueil', mariages: 'Mariage', entreprises: 'Publicité et reportage', clips: 'Clips et films', projets: 'Réalisations', galerie: 'Galerie', 'a-propos': 'À propos', questions: 'Questions et parrainage', devis: 'Demande de devis', mentions: 'Mentions légales', 404: 'Page introuvable' };
+for (const [k, n] of Object.entries({ en: 'Accueil', 'en-weddings': 'Mariage', 'en-business': 'Publicité et reportage', 'en-music': 'Clips et films', 'en-projects': 'Réalisations', 'en-gallery': 'Galerie', 'en-about': 'À propos', 'en-questions': 'Questions et parrainage', 'en-quote': 'Demande de devis', 'en-legal': 'Mentions légales' })) PAGES[k] = `${n}, en anglais`;
 let moi = null, ouvert = '';
 
 /* ===== Entrer ===== */

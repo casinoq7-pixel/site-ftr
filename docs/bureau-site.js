@@ -1,7 +1,7 @@
 /* L'écran « Site » : tout ce qui se change sans toucher au code. Un changement est en ligne en quelques secondes. */
-import { $, e, appel, dire, rater, bouton, formulaire, champ, sur, garde, lisible, onglets } from './bureau-base.js?v=77f21ce4';
-import { choisir, identifiant } from './bureau-medias.js?v=77f21ce4';
-const RUBRIQUES = [['infos', 'Coordonnées'], ['logos', 'Logos clients'], ['projets', 'Projets'], ['films', 'Films complets'], ['textes', 'Textes'], ['photos', 'Photos'], ['avis', 'Avis']], UNIVERS = [['f', 'Mariages'], ['t', 'Entreprises'], ['r', 'Clips et création']];
+import { $, e, appel, dire, rater, bouton, formulaire, champ, sur, garde, lisible, onglets } from './bureau-base.js?v=80e3aa57';
+import { choisir, identifiant } from './bureau-medias.js?v=80e3aa57';
+const RUBRIQUES = [['infos', 'Coordonnées'], ['logos', 'Logos clients'], ['projets', 'Projets'], ['films', 'Films complets'], ['textes', 'Textes'], ['photos', 'Photos'], ['avis', 'Avis']], UNIVERS = [['f', 'Mariage'], ['t', 'Publicité et reportage'], ['r', 'Clips et films']];
 let origine; const page = async () => origine ||= await (await fetch('bureau.json')).json();
 export async function site([ici = 'infos'], { refaire }) {
   if (!RUBRIQUES.some(([k]) => k === ici)) ici = 'infos';
@@ -22,9 +22,9 @@ function infos({ c, poser }) {
 }
 function logos({ c, o, poser, image }) {
   const l = c.logos || o.logos.map(({ id, nom }) => ({ id, nom, cache: false })), voir = x => image(x.id) || (y => y && e('img', { src: `logos/${y.f}`, alt: '' }))(o.logos.find(y => y.id === x.id));
-  return e('div', { c: 'pile' }, e('p', { c: 'intro' }, 'Ils défilent sur l’accueil et la page Entreprises. Mettez seulement des clients qui sont d’accord. Un logo sur fond blanc est détouré tout seul.'),
+  return e('div', { c: 'pile' }, e('p', { c: 'intro' }, 'Ils s’affichent en grille sur l’accueil et la page Entreprises. Mettez seulement des clients qui sont d’accord. Un logo sur fond blanc est détouré tout seul.'),
     e('p', { c: 'suite' }, choisir('Ajouter un logo', 'logo', '', (id, f) => poser('logos', [...l, { id, nom: f.name.replace(/\.\w+$/, '').replace(/[-_]+/g, ' ').trim() || 'Client', cache: false }], 'Logo ajouté. Vérifiez son nom.'), 'b fichier'), c.logos && bouton('Remettre comme au départ', async () => { if (await sur('Remettre les logos du départ ?', 'Les logos ajoutés sont retirés.', 'Remettre')) await poser('logos', null); }, 'fil')),
-    !l.length && e('p', { c: 'rien-encore' }, 'Aucun logo : la bande de logos est cachée sur le site.'), e('ul', { c: 'rangees' }, ...l.map((x, i) => e('li', { c: x.cache ? 'cachee' : '' }, e('div', { c: 'avec' }, e('span', { c: 'vignette logo' }, voir(x)), e('div', {}, champ('Nom', 'nom', { value: x.nom, maxLength: 80, on: { change: y => { const n = y.target.value.trim(); if (n) poser('logos', l.map((z, j) => j === i ? { ...z, nom: n } : z)).catch(rater); } } }))),
+    !l.length && e('p', { c: 'rien-encore' }, 'Aucun logo : la grille de logos est cachée sur le site.'), e('ul', { c: 'rangees' }, ...l.map((x, i) => e('li', { c: x.cache ? 'cachee' : '' }, e('div', { c: 'avec' }, e('span', { c: 'vignette logo' }, voir(x)), e('div', {}, champ('Nom', 'nom', { value: x.nom, maxLength: 80, on: { change: y => { const n = y.target.value.trim(); if (n) poser('logos', l.map((z, j) => j === i ? { ...z, nom: n } : z)).catch(rater); } } }))),
       e('p', { c: 'suite' }, ...ranger(l, i, poser, 'logos', x.nom), bouton(x.cache ? 'Montrer' : 'Cacher', () => poser('logos', l.map((z, j) => j === i ? { ...z, cache: !z.cache } : z)), 'fil'), bouton('Retirer', async () => { if (await sur(`Retirer ${x.nom} ?`, 'Le logo quitte le site.', 'Retirer')) await poser('logos', l.filter((_, j) => j !== i)); }, 'fil'))))));
 }
 let edite = null;

@@ -1,8 +1,8 @@
 import { MAIL, ROULERA, tete, barre, pied, appel, offres, ouverture, projet, serie, youtube, ajouts, avis, devis, lien } from '../commun.mjs';
 /* Même mise en page que les autres univers. Roulera et Da Shit sont des films ; le reste, des séries de photos. */
-export default () => tete('Clips musicaux et création, FTR', 'Clips, danse, portraits et visuels de sortie par Iamfastoner.') + `<body class="u-r">` + barre('r') +
-  ouverture('r', ['Clips et création'], 'De la musique, de la danse, des portraits. Et tout ce qui ne rentre pas dans une case.',
-    `<a class="gros" href="${devis('', 'clip')}">Demander un devis</a><a class="voir" href="#film">Voir les films</a>`, 'dashit-016', 'Un visage qui crie, la main tendue vers l’objectif', 'clips', `<p class="o-dit">Clips et création</p><a class="voir" href="mailto:${MAIL}" data-contact>Nous écrire</a>`, '60% 40%') + `<main>` +
+export default () => tete('Clips et films, FTR', 'Clips, danse, portraits et visuels de sortie par Iamfastoner.') + `<body class="u-r">` + barre('r') +
+  ouverture('r', ['Clips et films'], 'De la musique, de la danse, des portraits. Et tout ce qui ne rentre pas dans une case.',
+    `<a class="gros" href="${devis('', 'clip')}">Demander un devis</a><a class="voir" href="#film">Voir les films</a>`, 'dashit-016', 'Un visage qui crie, la main tendue vers l’objectif', 'clips', `<p class="o-dit">Clips et films</p><a class="voir" href="mailto:${MAIL}" data-contact>Nous écrire</a>`, '60% 40%') + `<main>` +
   projet('roulera', ['roulera-scene', 'Keurta chante sous des lasers, devant les phares d’une voiture', '50% 30%'], 'Roulera', 'Le clip officiel de Keurta : un garage, des lasers et une belle sportive.', [['Réalisation', 'Iamfastoner'], ['Production', 'Macadam Lords Music'], ['Lasers', 'Lightdiction']],
     `<blockquote class="presse"><p>« le talentueux IamFastoner »</p><a href="${ROULERA.article}" target="_blank" rel="noopener">UrbanTrackz, mai 2024</a></blockquote>` + youtube(ROULERA.video, 'Keurta, Roulera', 'gros lire', '<i></i>Voir le clip'),
     [['roulera-voiture', 'La voiture dans une fumée rouge, traversée par un laser'], ['roulera-lasers', 'Keurta de face, des traits de laser sur son t-shirt', '50% 20%']]) +

@@ -15,4 +15,5 @@ fs.cpSync('src/film', 'docs/film', { recursive: true }); fs.cpSync('src/logos', 
 for (const f in css) fs.writeFileSync('docs/' + f, css[f]);
 for (const f of fs.readdirSync('src').filter(f => f.endsWith('.js') || f === 'og.jpg')) fs.copyFileSync('src/' + f, 'docs/' + f);
 for (const f of BUREAU) fs.writeFileSync('docs/' + f, fs.readFileSync('src/' + f, 'utf8').replace(/(from '\.\/bureau-\w+\.js)'/g, `$1?v=${vb}'`));
+if (!JSON.parse(fs.readFileSync('src/images.json')).portrait) console.log('À FOURNIR : le portrait sur fond rouge (sources/portrait.jpg, puis node outils/images.mjs)');
 fs.writeFileSync('docs/.nojekyll', ''); fs.writeFileSync('docs/CNAME', new URL(ADRESSE).hostname + '\n'); console.log(utiles.size + ' images');

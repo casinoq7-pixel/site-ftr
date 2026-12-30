@@ -9,13 +9,23 @@ export const ROULERA = { video: 'Iw5Y3aRLdL4', article: 'https://urbantrackz.fr/
 export const REMISE = 10;
 /* Codes promo acceptés */
 export const PROMOS = ['FTR10'];
-/* Logos qui défilent : nom, fichier dans src/logos, largeur, hauteur. La taille à l'écran se calcule toute seule. */
-export const CLIENTS = [['Ville de Meaux', 'meaux.svg', 868, 200], ['Alema Business School', 'alema.webp', 300, 300], ['Crédit Agricole', 'credit-agricole.svg', 2099, 1480], ['Tek Gym', 'tek-gym.svg', 250, 44], ['Tek Fight', 'tek-fight.svg', 176, 57]];
+/* Logos clients, en grille : nom, fichier dans src/logos, largeur, hauteur, puis la version noire si le logo d'origine est sur un fond de couleur.
+   Pour en ajouter un : déposer le fichier dans src/logos et ajouter une ligne. La taille à l'écran et la couleur se règlent toutes seules.
+   Attendus, fichiers officiels à fournir : ID de Tennis, Ville de Paris, Groupe REALITES, Believe, IFMA. */
+export const CLIENTS = [['Ville de Meaux', 'meaux.svg', 868, 200], ['Alema Business School', 'alema.webp', 300, 300, ['alema-noir.webp', 958, 757]], ['Crédit Agricole', 'credit-agricole.svg', 2099, 1480], ['Tek Fight', 'tek-fight.svg', 176, 57]];
 /* Ce qu'on peut demander dans le devis : clé, nom, une ligne */
 export const TYPES = {
   particulier: [['mariage', 'Mariage', 'Le film de votre journée'], ['clip', 'Clip', 'Pour un titre ou un projet'], ['creation', 'Création', 'Danse, texte, court métrage'], ['photos', 'Photos', 'Portraits et visuels'], ['autre', 'Autre chose', 'Racontez-nous']],
   entreprise: [['film', 'Film d’entreprise', 'Un métier, une équipe, un lieu'], ['publicite', 'Publicité', 'Lancement, campagne, réseaux'], ['evenement', 'Événement', 'Le teaser avant, le film après'], ['clip', 'Sortie musicale', 'Clip, pochette et visuels'], ['autre', 'Autre chose', 'Racontez-nous']],
 };
+/* Le menu à deux traits, dans l'ordre : adresse, nom, petite phrase, image. « contact » ouvre la fiche de contact, « univers » ajoute les trois univers. */
+export const MENU = [
+  { vers: 'index.html', nom: 'Accueil', phrase: 'Les trois univers', image: 'mariage-parvis', pos: '50% 78%', page: 'accueil' },
+  { vers: 'projets.html', nom: 'Réalisations', univers: true, image: 'f2f-01', pos: '50% 30%', page: 'projets' },
+  { vers: 'galerie.html', nom: 'Galerie', phrase: 'Les photographies', image: 'stony-04', pos: '50% 30%', page: 'galerie' },
+  { vers: 'a-propos.html', nom: 'À propos', phrase: 'Derrière l’image', image: 'ifma-louvre', pos: '50% 45%', page: 'a-propos' },
+  { vers: 'contact', nom: 'Contact', phrase: 'Une date, un lieu, une idée', image: 'mariage-024', pos: '72% 50%', page: 'contact' },
+];
 /* false une fois le vrai site lancé : tant que c'est true, Google ne le référence pas */
 export const DEMO = true;
 /* L'adresse du site en ligne (sert à l'image de partage) */

@@ -3,9 +3,11 @@ import { FINI, BOITE } from './lettres.mjs';
 export const echapper = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const lettre = k => { const [x, w] = BOITE[k]; return `<svg class="l l-${k}" viewBox="${x} 378 ${w} 248" aria-hidden="true"><path class="fini" d="${FINI[k]}"/></svg>`; };
 
-/* ---- logos clients : ils défilent ; à surface égale quelle que soit leur forme. Un logo : nom, fichier, largeur, hauteur ---- */
+/* ---- logos clients : une grille fixe ; à surface égale quelle que soit leur forme. Un logo : nom, fichier, largeur, hauteur ---- */
 const haut = (w, h) => Math.min(1.32, Math.max(.5, Math.sqrt(1.55 * h / w))).toFixed(2);
-export const bandeLogos = l => { const tour = Math.max(1, Math.ceil(9 / l.length)) * 2; return Array.from({ length: l.length ? tour : 0 }, (_, n) => l.map(([t, f, w, h]) => `<li${n ? ' aria-hidden="true"' : ''}><img src="${echapper(f)}" alt="${n ? '' : echapper(t)}" width="${w}" height="${h}" style="--h:${haut(w, h)}"></li>`).join('')).join(''); };
+/* une ligne de CLIENTS (config.mjs) devient un logo à afficher : sa version noire passe devant quand elle existe */
+export const logoClient = ([nom, f, w, h, noir], titre = nom) => noir ? [titre, 'logos/' + noir[0], noir[1], noir[2]] : [titre, 'logos/' + f, w, h];
+export const grilleLogos = l => l.map(([t, f, w, h]) => `<li><img src="${echapper(f)}" alt="${echapper(t)}" width="${w}" height="${h}" style="--h:${haut(w, h)}" loading="lazy" decoding="async"></li>`).join('');
 
 /* ---- un projet ajouté depuis le bureau : son film s'ouvre sur place, sinon son lien s'ouvre ailleurs ---- */
 export const carteProjet = (p, image) => { const film = p.film && `media/${p.film}.mp4`, dedans = `<span class="vue">${image}</span><span class="titre">${lettre(p.u)}<b>${echapper(p.titre)}</b><i>${echapper(p.phrase)}</i></span>`;

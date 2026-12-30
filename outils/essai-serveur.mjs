@@ -11,7 +11,7 @@ const page = async (p, h = {}) => { const r = await fetch(U + p, { headers: h, s
 const preuve = x => createHash('sha256').update(x).digest('hex'), id12 = () => randomBytes(12).toString('hex').slice(0, 12);
 
 /* pages */
-for (const p of ['/', '/index.html', '/mariages.html', '/entreprises.html', '/clips.html', '/projets.html', '/devis.html', '/mentions.html', '/proposition.html', '/bureau.html', '/en.html', '/en-weddings.html', '/en-business.html', '/en-music.html', '/en-projects.html', '/en-quote.html', '/en-legal.html', '/en-proposal.html', '/en.js', '/style.css', '/iamfastoner.vcf']) { const r = await page(p); ok(`page ${p}`, r.s === 200, r.s); }
+for (const p of ['/', '/index.html', '/mariages.html', '/entreprises.html', '/clips.html', '/projets.html', '/devis.html', '/galerie.html', '/a-propos.html', '/questions.html', '/mentions.html', '/proposition.html', '/bureau.html', '/en.html', '/en-weddings.html', '/en-business.html', '/en-music.html', '/en-projects.html', '/en-gallery.html', '/en-about.html', '/en-questions.html', '/en-quote.html', '/en-legal.html', '/en-proposal.html', '/en.js', '/style.css', '/iamfastoner.vcf']) { const r = await page(p); ok(`page ${p}`, r.s === 200, r.s); }
 for (const p of ['/nexiste', '/a/b/c', '/media/x', '/api/nexiste', '/nexiste.html']) ok(`404 ${p}`, (await page(p)).s === 404, (await page(p)).s);
 ok('bureau jamais référencé', (await page('/bureau.html')).h.get('x-robots-tag')?.includes('noindex'));
 /* entrer */

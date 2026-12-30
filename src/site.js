@@ -8,6 +8,9 @@
   const recu = new URLSearchParams(location.search).get('code');
   if (recu && !$('devis')) return location.replace(T('devis.html') + '?code=' + encodeURIComponent(recu.slice(0, 40)));
 
+  /* codes et parrainage ont quitté l'accueil : les anciens liens suivent */
+  if (location.hash === '#remise' && D.body.matches('.accueil')) return location.replace(T('questions.html') + '#remise');
+
   /* ---- français, anglais : on retrouve la même page, avec le même devis ouvert ---- */
   tous('[data-langue]').forEach(a => a.addEventListener('click', () => { a.search = location.search; if (/^(proposition|en-proposal)\.html$/.test(a.pathname.split('/').pop())) a.hash = location.hash; }));
 
@@ -23,7 +26,7 @@
     $('b-menu').addEventListener('click', () => ouvrir(menu));
     menu.addEventListener('click', e => { const a = e.target.closest('a'); if (a && !a.matches('[data-contact]')) menu.close(); });
     /* la ligne montrée ouvre son image ; au doigt, les lignes défilent toutes seules */
-    const lignes = tous('.m-liste a'), vues = tous('.m-vue span'), depart = Math.max(0, lignes.findIndex(a => a.hasAttribute('aria-current'))), doigt = matchMedia('(hover: none)').matches; let n = 0, tour = 0;
+    const lignes = tous('.m-liste li>a'), vues = tous('.m-vue span'), depart = Math.max(0, lignes.findIndex(a => a.hasAttribute('aria-current'))), doigt = matchMedia('(hover: none)').matches; let n = 0, tour = 0;
     const montrer = i => { if (i === n) return; vues.forEach((v, k) => { v.classList.toggle('avant', k === n); v.classList.toggle('on', k === i); }); n = i; };
     lignes.forEach((a, i) => { a.style.setProperty('--i', i); const va = () => { montrer(i); lignes.forEach(b => b.classList.toggle('vu', b === a)); }, quitte = () => a.classList.remove('vu'); if (!doigt) { a.addEventListener('pointerenter', va); a.addEventListener('pointerleave', quitte); } a.addEventListener('focus', () => { if (a.matches(':focus-visible')) va(); }); a.addEventListener('blur', quitte); });
     $('b-menu').addEventListener('click', () => { montrer(depart); clearInterval(tour); if (D.documentElement.classList.contains('vif') && doigt) tour = setInterval(() => montrer((n + 1) % vues.length), 2600); }); menu.addEventListener('close', () => clearInterval(tour));
@@ -35,7 +38,13 @@
   if (t) { const ici = rail.querySelector('[aria-current]'), poser = a => { t.style.setProperty('--w', a ? a.offsetWidth / rail.offsetWidth : 0); if (a) t.style.setProperty('--x', a.offsetLeft + 'px'); };
     rail.querySelectorAll('.n').forEach(a => { a.addEventListener('pointerenter', () => poser(a)); a.addEventListener('focus', () => poser(a)); }); ['pointerleave', 'focusout'].forEach(e => rail.addEventListener(e, () => poser(ici))); const revoir = () => rail.offsetWidth && poser(ici); revoir(); D.fonts.ready.then(revoir); addEventListener('resize', revoir); }
 
-  /* ---- parrainage (accueil) ---- */
+  /* ---- Réalisations : les trois univers s'ouvrent sous la barre ---- */
+  const bu = $('b-univers'), pu = $('univers'), barre = $('barre');
+  if (bu) { const ouvre = o => { bu.setAttribute('aria-expanded', o); pu.inert = !o; barre.classList.toggle('deplie', o); };
+    bu.addEventListener('click', () => ouvre(pu.inert)); D.addEventListener('keydown', e => { if (e.key === 'Escape' && !pu.inert) { ouvre(false); bu.focus(); } });
+    D.addEventListener('pointerdown', e => { if (!pu.inert && !pu.contains(e.target) && !bu.contains(e.target)) ouvre(false); }); barre.addEventListener('focusout', e => { if (e.relatedTarget && !pu.inert && !pu.contains(e.relatedTarget) && e.relatedTarget !== bu) ouvre(false); }); pu.addEventListener('click', e => { if (e.target.closest('a')) ouvre(false); }); let y = 0; addEventListener('scroll', () => { if (pu.inert) y = scrollY; else if (Math.abs(scrollY - y) > 160) ouvre(false); }, { passive: true }); }
+
+  /* ---- parrainage (questions.html) ---- */
   const p = $('parrain'); if (!p) return; const remise = p.dataset.remise; let code = '';
   p.addEventListener('submit', async e => {
     e.preventDefault(); if (p.querySelector('button').disabled) return;

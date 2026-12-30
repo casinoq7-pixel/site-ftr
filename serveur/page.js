@@ -3,7 +3,7 @@
 import { html, jourParis } from './commun.js';
 import { lireContenu, VIDE } from './contenu.js';
 import { MAIL, INSTA, CLIENTS } from '../src/config.mjs';
-import { bandeLogos, carteProjet, blocAvis, PRIVE, HEBERGEUR } from '../src/partage.mjs';
+import { grilleLogos, logoClient, carteProjet, blocAvis, PRIVE, HEBERGEUR } from '../src/partage.mjs';
 import { anglais } from '../src/langue.mjs';
 
 const GARDE = 15000; // un changement du bureau est visible partout en 15 secondes au plus
@@ -27,8 +27,8 @@ export function habiller(p, c, { page, prises = c.prises, langue = 'fr' } = {}) 
   /* phrases changées */
   if (Object.keys(c.textes).length) p = p.replace(/>([^<>]+)(?=<)/g, (m, t) => { const n = t.trim(), v = Object.hasOwn(c.textes, n) && c.textes[n]; return v ? `>${t.replace(n, () => html(v).replace(/ (?=[:?!%])/g, '&nbsp;'))}` : m; });
   if (c.logos) {
-    const l = c.logos.filter(x => !x.cache).map(x => { const m = c.medias[x.id], o = CLIENTS.find(([, f]) => f === x.id.replace(/-(svg|webp|png)$/, '.$1')); return m ? [x.nom, `media/${x.id}-${m.largeurs.at(-1)}.png`, m.largeurs.at(-1), Math.round(m.largeurs.at(-1) / m.ratio)] : o && [x.nom, `logos/${o[1]}`, o[2], o[3]]; }).filter(Boolean);
-    p = bloc(p, 'logos', () => bandeLogos(l));
+    const l = c.logos.filter(x => !x.cache).map(x => { const m = c.medias[x.id], o = CLIENTS.find(([, f]) => f === x.id.replace(/-(svg|webp|png)$/, '.$1')); return m ? [x.nom, `media/${x.id}-${m.largeurs.at(-1)}.png`, m.largeurs.at(-1), Math.round(m.largeurs.at(-1) / m.ratio)] : o && logoClient(o, x.nom); }).filter(Boolean);
+    p = bloc(p, 'logos', () => grilleLogos(l));
     if (!l.length) p = p.replace('<section class="confiance"', '<section class="confiance" hidden');
   }
   p = bloc(p, 'projets', () => projets.map(x => carteProjet(x, image(c, x.photo, x.titre, '(min-width:760px) 50vw, 100vw'))).join(''));
