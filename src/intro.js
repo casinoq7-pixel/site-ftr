@@ -53,7 +53,7 @@
     requestAnimationFrame(dessiner);
   };
   dessiner();
-  const finir = () => { if (fini) return; fini = true; etape = 2; o.remove(); A.forEach(a => a.finish()); formes.forEach(m => m.f.setAttribute('d', m.fin)); corps.classList.remove('nuit'); window.lenisFTR?.start(); split.dataset.glace = 1; split.dataset.ouvert = 1; split.dispatchEvent(new Event('ouvert')); setTimeout(() => split.removeEventListener('click', retenir, true), 450); };
+  const finir = () => { if (fini) return; fini = true; etape = 2; o.remove(); A.forEach(a => a.finish()); formes.forEach(m => m.f.setAttribute('d', m.fin)); corps.classList.remove('nuit'); corps.classList.add('leve'); window.lenisFTR?.start(); split.dataset.glace = 1; split.dataset.ouvert = 1; split.dispatchEvent(new Event('ouvert')); setTimeout(() => split.removeEventListener('click', retenir, true), 450); };
   der.onfinish = finir;
   /* le logo entier attend un geste. Un geste fait avant compte aussi : dans ce cas, il s'ouvre sans attendre. */
   let etape = 0, voulu = false, seul = 0; const retenir = e => { e.preventDefault(); e.stopPropagation(); }; split.addEventListener('click', retenir, true); split.classList.add('attend');

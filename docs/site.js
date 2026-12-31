@@ -33,12 +33,15 @@
     D.addEventListener('click', e => { const a = e.target.closest('[data-contact]'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); if (menu.open) menu.close(); ouvrir(fiche); });
   }
 
-  /* ---- barre : le trait jaune glisse sous la page ouverte ou survolée ---- */
-  const rail = D.querySelector('.liens'), t = rail?.querySelector('.trait-n');
-  if (t) { const ici = rail.querySelector('[aria-current]'), poser = a => { t.style.setProperty('--w', a ? a.offsetWidth / rail.offsetWidth : 0); if (a) t.style.setProperty('--x', a.offsetLeft + 'px'); };
-    rail.querySelectorAll('.n').forEach(a => { a.addEventListener('pointerenter', () => poser(a)); a.addEventListener('focus', () => poser(a)); }); ['pointerleave', 'focusout'].forEach(e => rail.addEventListener(e, () => poser(ici))); const revoir = () => rail.offsetWidth && poser(ici); revoir(); D.fonts.ready.then(revoir); addEventListener('resize', revoir); }
+  /* ---- barre : posée sur les vidéos de l'accueil tant qu'on est en haut ---- */
+  const split = D.querySelector('.split'), tete = $('barre');
+  if (split && tete) { const poser = () => tete.classList.toggle('sur', scrollY < split.offsetHeight - tete.offsetHeight); poser(); addEventListener('scroll', poser, { passive: true }); addEventListener('resize', poser); split.addEventListener('ouvert', poser); }
 
-  /* ---- Réalisations : les trois univers s'ouvrent sous la barre ---- */
+  /* ---- clair ou sombre : le choix reste sur l'appareil ; le haut de page l'applique avant le premier affichage (commun.mjs) ---- */
+  const H = D.documentElement, themes = tous('.b-theme'), dit = () => { const s = H.dataset.theme === 'sombre'; themes.forEach(b => b.setAttribute('aria-label', s ? T('Passer en mode clair') : T('Passer en mode sombre'))); D.querySelector('meta[name=theme-color]')?.setAttribute('content', s ? '#121211' : '#f7f6f2'); };
+  dit(); themes.forEach(b => b.addEventListener('click', () => { const s = H.dataset.theme !== 'sombre'; if (s) H.dataset.theme = 'sombre'; else delete H.dataset.theme; try { s ? localStorage.setItem('ftr-theme', 'sombre') : localStorage.removeItem('ftr-theme'); } catch {} dit(); }));
+
+  /* ---- Réalisations : les catégories se déroulent sous le mot ---- */
   const bu = $('b-univers'), pu = $('univers'), barre = $('barre');
   if (bu) { const ouvre = o => { bu.setAttribute('aria-expanded', o); pu.inert = !o; barre.classList.toggle('deplie', o); };
     bu.addEventListener('click', () => ouvre(pu.inert)); D.addEventListener('keydown', e => { if (e.key === 'Escape' && !pu.inert) { ouvre(false); bu.focus(); } });

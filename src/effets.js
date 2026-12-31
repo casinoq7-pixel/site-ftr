@@ -40,12 +40,6 @@
     taches.push(() => { if (!cible) return; const r = cible.getBoundingClientRect(), B = [[r.left - marge, r.top - marge], [r.right + marge, r.top - marge], [r.right + marge, r.bottom + marge], [r.left - marge, r.bottom + marge]];
       C.forEach((c, i) => { for (const a of [0, 1]) { c[a + 2] = (c[a + 2] + (B[i][a] - c[a]) * .16) * .66; c[a] += c[a + 2]; } coins[i].style.transform = `translate3d(${c[0]}px,${c[1]}px,0) rotate(${i * 90}deg)`; }); });
 
-    /* ---- « Ce que nous proposons » : une photo de l'univers suit la souris ---- */
-    const idx = D.querySelector('.index'); if (idx) { const o = D.createElement('div'); o.className = 'volant'; o.setAttribute('aria-hidden', 'true'); tous('.pan').forEach(p => { const m = p.querySelector('img').cloneNode(); m.removeAttribute('fetchpriority'); m.loading = 'lazy'; m.sizes = '60vw'; m.dataset.u = p.className.match(/p-(.)/)[1]; o.append(m); }); D.body.append(o);
-      let a = 0, b = 0, ta = 0, tb = 0; const vers = e => { ta = innerWidth * (.62 + .1 * e.clientX / innerWidth); tb = Math.max(e.clientY - o.offsetHeight / 2, idx.querySelector('a').getBoundingClientRect().top + 10); };
-      tous('a', idx).forEach(l => { l.addEventListener('pointerenter', e => { vers(e); if (!o.classList.contains('net')) { a = ta; b = tb; } o.classList.add('net'); tous('img', o).forEach(m => m.classList.toggle('on', m.dataset.u === l.dataset.u)); }); l.addEventListener('pointermove', vers); }); idx.addEventListener('pointerleave', () => o.classList.remove('net')); addEventListener('scroll', () => { if (o.classList.contains('net') && !D.elementFromPoint(mx, my)?.closest('.index a')) o.classList.remove('net'); }, { passive: true });
-      taches.push(() => { if (!o.classList.contains('net')) return; const d = ta - a; a += d * .13; b += (tb - b) * .13; o.style.transform = `translate3d(${a}px,${b}px,0) rotate(${Math.max(-9, Math.min(9, d * .05)).toFixed(2)}deg)`; }); }
-
     /* ---- cartes de projets : légère inclinaison ---- */
     tous('.vue').forEach(e => { e.addEventListener('pointermove', v => { const r = e.getBoundingClientRect(), a = (v.clientX - r.left) / r.width - .5, b = (v.clientY - r.top) / r.height - .5; e.style.transform = `perspective(900px) rotateY(${a * 5}deg) rotateX(${-b * 5}deg)`; }); e.addEventListener('pointerleave', () => { e.style.transform = ''; }); });
     /* ---- boutons aimantés ---- */
